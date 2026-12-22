@@ -1,2 +1,7 @@
 .env
 sahil.txt
+# agar aapko ye file git me nahi chahiye to aap is file ko ignore kar sakte ho .gitignore file me jaake .env likh do.
+# agar gitignore pura folder ko karna hai toh uske liye us folder ka naam {folder/} likh do git ignore ke andar then it will not traceable 
+# agar folder ke sirf ek file ko ignore karna hai toh us file ka naam {folder/file.py} likh do git ignore ke andar then it will not traceable
+new2.py
+assests/
