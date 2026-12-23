@@ -1,29 +1,586 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>learn git website</title>
+    <meta name="description" content="Git ko aasaan language mein seekho - commands, workflow aur real examples ke saath.">
+    <title>GitSeekho - Git ko aasaan banao</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Welcome to the Learn Git Website</h1>
-    <nav>
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
-    <div class="container">
-        <main>
-            <section id="home">
-                <h2>Home</h2>
-                <p>Welcome to the Learn Git Website!</p>
-            </section>
-        </main>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    <div class="paper-grain" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <div class="floating-notes" aria-hidden="true">
+        <span>git add</span>
+        <span>main</span>
+        <span>commit</span>
+        <span>branch</span>
     </div>
-    <div>class = "container">
-        this is a container
-    </div>
+
+    <header class="site-header">
+        <a class="brand" href="#top" aria-label="GitSeekho home">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32"><path d="M16 5v22M16 13l7-7M16 19l-7-7" /><circle cx="16" cy="5" r="3" /><circle cx="23" cy="6" r="3" /><circle cx="9" cy="12" r="3" /><circle cx="16" cy="27" r="3" /></svg>
+            </span>
+            <span>Git<span>Seekho</span></span>
+        </a>
+        <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false">
+            <span></span><span></span>
+        </button>
+        <nav class="nav-links" aria-label="Main navigation">
+            <a class="active" href="#top">Home</a>
+            <a href="#basics">Basics</a>
+            <a href="#workflow">Workflow</a>
+            <a href="#simulator">Practice</a>
+            <a href="#commands">Commands</a>
+        </nav>
+        <div class="header-actions">
+            <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+                <span class="theme-icon">&#9789;</span>
+            </button>
+            <a class="header-cta" href="#commands">Start Learning <span>&rarr;</span></a>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="hero-copy">
+                <div class="hero-kicker"><span></span> Version control, simplified</div>
+                <h1>Code ko build karo.<br><em>History ko master karo.</em></h1>
+                <p>Git ko real examples aur simple language mein seekho. Professional workflow ready ban jao - ek commit at a time.</p>
+                <div class="hero-actions">
+                    <a class="primary-button" href="#basics">Learning shuru karo <span>&rarr;</span></a>
+                    <a class="text-button" href="#workflow"><span class="play">&#9654;</span> Workflow dekho</a>
+                </div>
+                <div class="trust-row">
+                    <div class="avatars" aria-hidden="true">
+                        <span>AK</span><span>RS</span><span>MJ</span><span>+</span>
+                    </div>
+                    <p><strong>2,400+</strong><br>developers learning</p>
+                </div>
+            </div>
+
+            <div class="hero-visual" aria-label="Git workflow illustration">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="terminal-card">
+                    <div class="terminal-bar">
+                        <div class="terminal-dots"><span></span><span></span><span></span></div>
+                        <span>git-workflow</span>
+                        <div class="terminal-menu">•••</div>
+                    </div>
+                    <div class="terminal-body">
+                        <p><span class="prompt">~</span> <span class="muted">git init</span></p>
+                        <p class="success">Initialized empty Git repository</p>
+                        <p><span class="prompt">~</span> git add .</p>
+                        <p><span class="prompt">~</span> git commit -m <span class="string">"First commit"</span></p>
+                        <p class="commit-line">[main 1f4a8c2] First commit</p>
+                        <p><span class="prompt">~</span> git push origin main</p>
+                        <p class="push-line"><span class="pulse-dot"></span> Successfully pushed to origin</p>
+                    </div>
+                </div>
+
+                <div class="branch-card">
+                    <div class="branch-head"><span class="branch-icon"></span> main</div>
+                    <div class="commit-line-visual">
+                        <span class="node main-node"></span>
+                        <span class="line"></span>
+                        <span class="node"></span>
+                        <span class="line branch-line"></span>
+                        <span class="node feature-node"></span>
+                    </div>
+                    <div class="branch-labels"><span>initial</span><span>feature</span></div>
+                </div>
+
+                <div class="status-card">
+                    <span class="check-icon">&#10003;</span>
+                    <div><strong>Working tree clean</strong><small>No changes to commit</small></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="basics" id="basics">
+            <div class="section-heading">
+                <p class="section-kicker">01 / GET STARTED</p>
+                <h2>Git ke 3 core concepts</h2>
+                <p>Complex commands ke pehle, basics ko clearly samjho.</p>
+            </div>
+            <div class="concept-grid">
+                <article class="concept-card">
+                    <span class="card-number">01</span>
+                    <div class="concept-icon repository-icon">
+                        <svg viewBox="0 0 48 48"><rect x="9" y="10" width="30" height="28" rx="3"/><path d="M9 18h30M16 18v20M23 24h9M23 30h7"/></svg>
+                    </div>
+                    <h3>Repository</h3>
+                    <p>Ek project ki complete history aur files ka safe storage.</p>
+                    <code>git init</code>
+                </article>
+                <article class="concept-card featured">
+                    <span class="card-number">02</span>
+                    <div class="concept-icon commit-icon">
+                        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="7"/><path d="M17 24H6M42 24H31"/></svg>
+                    </div>
+                    <h3>Commit</h3>
+                    <p>Changes ka ek meaningful snapshot, jo kabhi kho nahi sakta.</p>
+                    <code>git commit -m "message"</code>
+                </article>
+                <article class="concept-card">
+                    <span class="card-number">03</span>
+                    <div class="concept-icon branch-icon-card">
+                        <svg viewBox="0 0 48 48"><circle cx="12" cy="12" r="4"/><circle cx="36" cy="12" r="4"/><circle cx="24" cy="36" r="4"/><path d="M12 16v5c0 5 12 5 12 11M36 16v5c0 5-12 5-12 11"/></svg>
+                    </div>
+                    <h3>Branch</h3>
+                    <p>Independent workspace jahan experiments bina risk ke ho sakte hain.</p>
+                    <code>git switch -c feature</code>
+                </article>
+            </div>
+        </section>
+
+        <section class="workflow" id="workflow">
+            <div class="workflow-copy">
+                <p class="section-kicker">02 / THE FLOW</p>
+                <h2>Simple workflow.<br>Powerful results.</h2>
+                <p>Har change inteen stages se guzarta hai. Inka order samajh lo, Git easy ho jayega.</p>
+                <a class="outline-button" href="#commands">Command guide dekho <span>&rarr;</span></a>
+            </div>
+            <div class="workflow-board">
+                <div class="stage">
+                    <div class="stage-top"><span>01</span><strong>Working Directory</strong></div>
+                    <div class="file-stack"><span></span><span></span><span></span></div>
+                    <code>git add</code>
+                </div>
+                <span class="stage-arrow">&rarr;</span>
+                <div class="stage">
+                    <div class="stage-top"><span>02</span><strong>Staging Area</strong></div>
+                    <div class="stage-files"><i></i><i></i><i></i></div>
+                    <code>git commit</code>
+                </div>
+                <span class="stage-arrow">&rarr;</span>
+                <div class="stage">
+                    <div class="stage-top"><span>03</span><strong>Repository</strong></div>
+                    <div class="commit-stack"><i></i><i></i><i></i></div>
+                    <code>git push</code>
+                </div>
+            </div>
+        </section>
+
+        <section class="simulator" id="simulator">
+            <div class="simulator-copy">
+                <p class="section-kicker">04 / INTERACTIVE LAB</p>
+                <h2>Apna pehla Git project banayein.</h2>
+                <p>Terminal mein commands type karein. Wrong command bhi seekhne ka hissa hai.</p>
+                <div class="lesson-progress">
+                    <div class="progress-meta"><span>Learning progress</span><strong id="progress-value">0%</strong></div>
+                    <div class="progress-track"><span id="lesson-progress"></span></div>
+                    <div class="lesson-checks">
+                        <button type="button" data-step="init">git init</button>
+                        <button type="button" data-step="add">git add</button>
+                        <button type="button" data-step="commit">git commit</button>
+                        <button type="button" data-step="push">git push</button>
+                    </div>
+                </div>
+            </div>
+            <div class="practice-terminal">
+                <div class="practice-bar"><span>GitSeekho Terminal</span><div><i></i><i></i><i></i></div></div>
+                <div id="practice-output" class="practice-output" aria-live="polite">
+                    <p>Repository ready hai. Type <strong>git init</strong> se shuru karein.</p>
+                </div>
+                <form id="git-form" class="git-form">
+                    <label for="git-input"><span>~</span></label>
+                    <input id="git-input" autocomplete="off" spellcheck="false" placeholder="git init">
+                    <button type="submit" aria-label="Run command">&rarr;</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="roadmap" id="roadmap">
+            <div class="section-heading">
+                <p class="section-kicker">05 / LEARNING ROADMAP</p>
+                <h2>Beginner se confident developer</h2>
+            </div>
+            <div class="roadmap-grid">
+                <article class="roadmap-card complete" data-roadmap="basics">
+                    <span>01</span><strong>Foundation</strong><p>Repositories, commits, status aur logs</p>
+                    <button type="button">Mark complete &#10003;</button>
+                </article>
+                <article class="roadmap-card" data-roadmap="branches">
+                    <span>02</span><strong>Branching</strong><p>Branches, switching, merging aur conflicts</p>
+                    <button type="button">Mark complete &#10003;</button>
+                </article>
+                <article class="roadmap-card" data-roadmap="team">
+                    <span>03</span><strong>Team Workflow</strong><p>Pull requests, remote aur GitHub</p>
+                    <button type="button">Mark complete &#10003;</button>
+                </article>
+                <article class="roadmap-card" data-roadmap="advanced">
+                    <span>04</span><strong>Advanced</strong><p>Rebase, stash, cherry-pick aur recovery</p>
+                    <button type="button">Mark complete &#10003;</button>
+                </article>
+            </div>
+        </section>
+
+        <section class="commands" id="commands">
+            <div class="section-heading">
+                <p class="section-kicker">06 / QUICK REFERENCE</p>
+                <h2>Commands jo roz kaam aayenge</h2>
+                <label class="command-search"><span>&#8981;</span><input id="command-search" type="search" placeholder="Search commands: merge, stash, branch..."></label>
+            </div>
+            <div class="command-grid">
+                <button class="command-row" type="button" data-command="git status">
+                    <span class="command-name"><strong>git status</strong><small>Project ki current state dekho</small></span>
+                    <span class="copy-label">Copy <span>⧉</span></span>
+                </button>
+                <button class="command-row" type="button" data-command="git add .">
+                    <span class="command-name"><strong>git add .</strong><small>Saari changes staging mein bhejo</small></span>
+                    <span class="copy-label">Copy <span>⧉</span></span>
+                </button>
+                <button class="command-row" type="button" data-command='git commit -m "Your message"'>
+                    <span class="command-name"><strong>git commit -m "message"</strong><small>Changes ka snapshot save karo</small></span>
+                    <span class="copy-label">Copy <span>⧉</span></span>
+                </button>
+                <button class="command-row" type="button" data-command="git push origin main">
+                    <span class="command-name"><strong>git push origin main</strong><small>Code remote par publish karo</small></span>
+                    <span class="copy-label">Copy <span>⧉</span></span>
+                </button>
+                <button class="command-row" type="button" data-command="git pull">
+                    <span class="command-name"><strong>git pull</strong><small>Latest remote changes lao</small></span>
+                    <span class="copy-label">Copy <span>⧉</span></span>
+                </button>
+                <button class="command-row" type="button" data-command="git switch -c new-feature">
+                    <span class="command-name"><strong>git switch -c new-feature</strong><small>Nayi branch banakar switch karo</small></span>
+                    <span class="copy-label">Copy <span>⧉</span></span>
+                </button>
+                <button class="command-row" type="button" data-command="git merge feature">
+                    <span class="command-name"><strong>git merge feature</strong><small>Branch ko current branch mein combine karo</small></span>
+                    <span class="copy-label">Copy <span>⧉</span></span>
+                </button>
+                <button class="command-row" type="button" data-command="git stash">
+                    <span class="command-name"><strong>git stash</strong><small>Unfinished changes temporarily safe rakho</small></span>
+                    <span class="copy-label">Copy <span>⧉</span></span>
+                </button>
+                <button class="command-row" type="button" data-command="git log --oneline">
+                    <span class="command-name"><strong>git log --oneline</strong><small>Commit history short format mein dekho</small></span>
+                    <span class="copy-label">Copy <span>⧉</span></span>
+                </button>
+                <button class="command-row" type="button" data-command="git reset --hard HEAD~1">
+                    <span class="command-name"><strong>git reset --hard HEAD~1</strong><small>Ek commit piche aur local changes discard</small></span>
+                    <span class="copy-label">Copy <span>⧉</span></span>
+                </button>
+            </div>
+        </section>
+
+        <section class="quiz-section" id="quiz">
+            <div class="section-heading">
+                <p class="section-kicker">07 / QUICK CHECK</p>
+                <h2>Apna Git IQ test karein</h2>
+            </div>
+            <div class="quiz-card">
+                <div class="quiz-progress"><span id="quiz-progress"></span></div>
+                <p class="quiz-count" id="quiz-count">Question 1 of 3</p>
+                <h3 id="quiz-question">Kaunsi command new commit banati hai?</h3>
+                <div id="quiz-options" class="quiz-options"></div>
+                <button id="quiz-next" class="primary-button" type="button" hidden>Next question <span>&rarr;</span></button>
+            </div>
+        </section>
+
+        <section class="faq" id="faq">
+            <div class="section-heading">
+                <p class="section-kicker">08 / FAQ</p>
+                <h2>Common Git questions</h2>
+            </div>
+            <div class="faq-list">
+                <details>
+                    <summary>Git aur GitHub mein kya difference hai?</summary>
+                    <p>Git version-control software hai jo local machine par history manage karta hai. GitHub Git repositories ko cloud par host aur collaborate karne ke liye platform hai.</p>
+                </details>
+                <details>
+                    <summary>Commit aur push mein kya farq hai?</summary>
+                    <p>Commit changes ko local Git history mein save karta hai. Push local commits ko remote repository jaise GitHub par bhejta hai.</p>
+                </details>
+                <details>
+                    <summary>Merge conflict aaye to kya karein?</summary>
+                    <p>Pehle conflicted files open karein, desired code select aur conflict markers hatayein. Fir <code>git add</code> aur <code>git commit</code> run karein.</p>
+                </details>
+                <details>
+                    <summary>Kya galti se delete hua commit wapas aa sakta hai?</summary>
+                    <p>Haan. <code>git reflog</code> se unreachable commits ki list milegi aur desired commit ko branch par restore kiya ja sakta hai.</p>
+                </details>
+            </div>
+        </section>
+
+        <section class="final-cta">
+            <div>
+                <p>Ready to level up?</p>
+                <h2>Aaj apna pehla<br>commit banayein.</h2>
+            </div>
+            <a class="primary-button light" href="#basics">Git seekhna shuru karo <span>&rarr;</span></a>
+        </section>
+    </main>
+    <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">&uarr;</button>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <footer>
+        <a class="brand footer-brand" href="#top">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32"><path d="M16 5v22M16 13l7-7M16 19l-7-7" /><circle cx="16" cy="5" r="3" /><circle cx="23" cy="6" r="3" /><circle cx="9" cy="12" r="3" /><circle cx="16" cy="27" r="3" /></svg>
+            </span>
+            <span>Git<span>Seekho</span></span>
+        </a>
+        <button id="download-cheatsheet" class="cheatsheet-button" type="button">Download Cheatsheet &darr;</button>
+        <p>&copy; 2026 GitSeekho</p>
+    </footer>
+
+    <script>
+        const menuButton = document.querySelector(".menu-button");
+        const navLinks = document.querySelector(".nav-links");
+
+        menuButton.addEventListener("click", () => {
+            const open = menuButton.getAttribute("aria-expanded") === "true";
+            menuButton.setAttribute("aria-expanded", String(!open));
+            navLinks.classList.toggle("open");
+        });
+
+        navLinks.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("open");
+                menuButton.setAttribute("aria-expanded", "false");
+            });
+        });
+
+        document.querySelectorAll(".command-row").forEach((row) => {
+            row.addEventListener("click", async () => {
+                await navigator.clipboard.writeText(row.dataset.command);
+                const label = row.querySelector(".copy-label");
+                label.innerHTML = "Copied <span>&#10003;</span>";
+                showToast("Command copied!");
+                setTimeout(() => {
+                    label.innerHTML = "Copy <span>⧉</span>";
+                }, 1600);
+            });
+        });
+
+        const revealItems = document.querySelectorAll(
+            ".section-heading, .concept-card, .workflow-copy, .workflow-board, .command-row, .final-cta"
+        );
+        revealItems.forEach((item) => item.classList.add("reveal"));
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealItems.forEach((item) => revealObserver.observe(item));
+
+        const cursorGlow = document.querySelector(".cursor-glow");
+        window.addEventListener("pointermove", (event) => {
+            cursorGlow.style.setProperty("--cursor-x", `${event.clientX}px`);
+            cursorGlow.style.setProperty("--cursor-y", `${event.clientY}px`);
+        });
+
+        document.querySelectorAll(".concept-card, .stage, .terminal-card").forEach((card) => {
+            card.addEventListener("pointermove", (event) => {
+                const rect = card.getBoundingClientRect();
+                const x = (event.clientX - rect.left) / rect.width - 0.5;
+                const y = (event.clientY - rect.top) / rect.height - 0.5;
+                card.style.transform = `perspective(900px) rotateX(${y * -4}deg) rotateY(${x * 4}deg) translateY(-3px)`;
+            });
+            card.addEventListener("pointerleave", () => {
+                card.style.transform = "";
+            });
+        });
+
+        const toast = document.getElementById("toast");
+        let toastTimer;
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+        }
+
+        const themeToggle = document.querySelector(".theme-toggle");
+        const savedTheme = localStorage.getItem("gitseekho-theme");
+        if (savedTheme === "dark") document.body.classList.add("dark-theme");
+        themeToggle.addEventListener("click", () => {
+            document.body.classList.toggle("dark-theme");
+            const dark = document.body.classList.contains("dark-theme");
+            localStorage.setItem("gitseekho-theme", dark ? "dark" : "light");
+            themeToggle.querySelector(".theme-icon").innerHTML = dark ? "&#9728;" : "&#9789;";
+            showToast(dark ? "Dark mode on" : "Light mode on");
+        });
+
+        const scrollProgress = document.querySelector(".scroll-progress span");
+        const backToTop = document.getElementById("back-to-top");
+        function updatePageChrome() {
+            const height = document.documentElement.scrollHeight - window.innerHeight;
+            scrollProgress.style.width = `${height > 0 ? (window.scrollY / height) * 100 : 0}%`;
+            backToTop.classList.toggle("show", window.scrollY > 700);
+        }
+        window.addEventListener("scroll", updatePageChrome, { passive: true });
+        backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+        const sectionLinks = [...document.querySelectorAll(".nav-links a")];
+        const sections = sectionLinks
+            .map((link) => document.querySelector(link.getAttribute("href")))
+            .filter(Boolean);
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    sectionLinks.forEach((link) => {
+                        link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
+                    });
+                }
+            });
+        }, { rootMargin: "-35% 0px -55% 0px" });
+        sections.forEach((section) => navObserver.observe(section));
+
+        const gitForm = document.getElementById("git-form");
+        const gitInput = document.getElementById("git-input");
+        const practiceOutput = document.getElementById("practice-output");
+        const completedSteps = new Set(JSON.parse(localStorage.getItem("gitseekho-steps") || "[]"));
+
+        function appendOutput(command, response, type = "") {
+            practiceOutput.insertAdjacentHTML("beforeend", `<p class="${type}"><span class="prompt">~</span> ${command}</p><p>${response}</p>`);
+            practiceOutput.scrollTop = practiceOutput.scrollHeight;
+        }
+
+        function updateProgress() {
+            const percent = Math.round((completedSteps.size / 4) * 100);
+            document.getElementById("lesson-progress").style.width = `${percent}%`;
+            document.getElementById("progress-value").textContent = `${percent}%`;
+            document.querySelectorAll(".lesson-checks button").forEach((button) => {
+                button.classList.toggle("done", completedSteps.has(button.dataset.step));
+            });
+            localStorage.setItem("gitseekho-steps", JSON.stringify([...completedSteps]));
+        }
+
+        gitForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const command = gitInput.value.trim();
+            gitInput.value = "";
+            if (!command) return;
+            if (command === "git init") {
+                appendOutput(command, "Initialized empty Git repository.", "success");
+                completedSteps.add("init");
+            } else if (command === "git add ." || command === "git add") {
+                appendOutput(command, "Changes added to the staging area.", "success");
+                completedSteps.add("add");
+            } else if (command.startsWith("git commit")) {
+                appendOutput(command, 'Created commit: "First commit".', "success");
+                completedSteps.add("commit");
+            } else if (command.startsWith("git push")) {
+                appendOutput(command, "Successfully pushed changes to origin/main.", "success");
+                completedSteps.add("push");
+            } else if (command === "git status") {
+                appendOutput(command, "On branch main — working tree clean.", "");
+            } else if (command === "clear") {
+                practiceOutput.innerHTML = "";
+                return;
+            } else {
+                appendOutput(command, "Command nahi samjhi. Available: git init, git add ., git commit -m, git push, git status", "error");
+            }
+            updateProgress();
+        });
+        updateProgress();
+
+        document.querySelectorAll(".lesson-checks button").forEach((button) => {
+            button.addEventListener("click", () => {
+                completedSteps.add(button.dataset.step);
+                updateProgress();
+                showToast("Lesson progress saved");
+            });
+        });
+
+        document.querySelectorAll(".roadmap-card").forEach((card) => {
+            const key = `roadmap-${card.dataset.roadmap}`;
+            if (localStorage.getItem(key) === "done") card.classList.add("complete");
+            card.querySelector("button").addEventListener("click", () => {
+                card.classList.toggle("complete");
+                localStorage.setItem(key, card.classList.contains("complete") ? "done" : "pending");
+                showToast(card.classList.contains("complete") ? "Roadmap step complete" : "Marked incomplete");
+            });
+        });
+
+        const commandSearch = document.getElementById("command-search");
+        commandSearch.addEventListener("input", () => {
+            const query = commandSearch.value.toLowerCase();
+            document.querySelectorAll(".command-row").forEach((row) => {
+                row.hidden = !row.textContent.toLowerCase().includes(query);
+            });
+        });
+
+        document.getElementById("download-cheatsheet").addEventListener("click", () => {
+            const text = "GitSeekho Cheatsheet\n\ngit init\ngit status\ngit add .\ngit commit -m \"message\"\ngit push origin main\ngit pull\ngit switch -c branch-name\ngit merge branch-name\ngit stash\ngit log --oneline\ngit reflog";
+            const url = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "gitseekho-cheatsheet.txt";
+            link.click();
+            URL.revokeObjectURL(url);
+            showToast("Cheatsheet downloaded");
+        });
+
+        const quiz = [
+            { question: "Kaunsi command new commit banati hai?", options: ["git add", 'git commit -m "msg"', "git push"], answer: 1 },
+            { question: "Remote changes local project mein lane ke liye?", options: ["git pull", "git clone", "git status"], answer: 0 },
+            { question: "Nayi branch banakar switch karne ka command?", options: ["git merge", "git switch -c feature", "git stash"], answer: 1 }
+        ];
+        let quizIndex = 0;
+        let quizScore = 0;
+        const quizQuestion = document.getElementById("quiz-question");
+        const quizOptions = document.getElementById("quiz-options");
+        const quizCount = document.getElementById("quiz-count");
+        const quizProgress = document.getElementById("quiz-progress");
+        const quizNext = document.getElementById("quiz-next");
+
+        function renderQuiz() {
+            const item = quiz[quizIndex];
+            quizCount.textContent = `Question ${quizIndex + 1} of ${quiz.length}`;
+            quizProgress.style.width = `${((quizIndex + 1) / quiz.length) * 100}%`;
+            quizQuestion.textContent = item.question;
+            quizOptions.innerHTML = "";
+            quizNext.hidden = true;
+            item.options.forEach((option, index) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.textContent = option;
+                button.addEventListener("click", () => {
+                    [...quizOptions.children].forEach((child) => child.disabled = true);
+                    if (index === item.answer) {
+                        button.classList.add("correct");
+                        quizScore++;
+                    } else {
+                        button.classList.add("wrong");
+                        quizOptions.children[item.answer].classList.add("correct");
+                    }
+                    quizNext.hidden = false;
+                    quizNext.innerHTML = quizIndex === quiz.length - 1 ? "See result <span>&rarr;</span>" : "Next question <span>&rarr;</span>";
+                });
+                quizOptions.appendChild(button);
+            });
+        }
+
+        quizNext.addEventListener("click", () => {
+            quizIndex++;
+            if (quizIndex < quiz.length) {
+                renderQuiz();
+            } else {
+                quizCount.textContent = "Quiz complete";
+                quizProgress.style.width = "100%";
+                quizQuestion.textContent = `Aapne ${quizScore}/${quiz.length} answers correct kiye!`;
+                quizOptions.innerHTML = "";
+                quizNext.hidden = true;
+                showToast(quizScore === quiz.length ? "Perfect Git score!" : "Progress saved - keep learning!");
+            }
+        });
+        renderQuiz();
+    </script>
 </body>
 </html>
