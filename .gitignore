@@ -4,4 +4,3 @@ sahil.txt
 # agar gitignore pura folder ko karna hai toh uske liye us folder ka naam {folder/} likh do git ignore ke andar then it will not traceable 
 # agar folder ke sirf ek file ko ignore karna hai toh us file ka naam {folder/file.py} likh do git ignore ke andar then it will not traceable
 new2.py
-assests/
