@@ -393,6 +393,243 @@ body {
     height: 530px;
 }
 
+.sunset-scene {
+    position: absolute;
+    z-index: 1;
+    width: 510px;
+    height: 470px;
+    right: 8px;
+    top: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(164, 128, 96, 0.18);
+    border-radius: 46% 46% 32px 32px;
+    background: #efb06f;
+    box-shadow:
+        0 30px 70px rgba(158, 105, 69, 0.16),
+        inset 0 0 90px rgba(255, 237, 183, 0.28);
+    --scene-x: 0px;
+    --scene-y: 0px;
+}
+
+.sunset-sky {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, rgba(115, 126, 145, 0.22) 0%, transparent 25%),
+        linear-gradient(180deg, #dd9b83 0%, #edb278 38%, #f6ce92 68%, #a7a174 100%);
+}
+
+.sunset-sky::before,
+.sunset-sky::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 170px;
+    border-radius: 50%;
+    filter: blur(18px);
+}
+
+.sunset-sky::before {
+    left: -90px;
+    top: 80px;
+    background: rgba(255, 236, 190, 0.20);
+}
+
+.sunset-sky::after {
+    right: -70px;
+    top: 15px;
+    background: rgba(132, 109, 142, 0.12);
+}
+
+.sun-glow {
+    position: absolute;
+    z-index: 2;
+    width: 190px;
+    height: 190px;
+    right: 92px;
+    bottom: 132px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 231, 166, 0.92) 0 15%, rgba(255, 188, 112, 0.38) 38%, transparent 70%);
+    transform: translate(var(--scene-x), var(--scene-y));
+    animation: sunset-breathe 5s ease-in-out infinite;
+}
+
+.sun {
+    position: absolute;
+    z-index: 3;
+    width: 68px;
+    height: 68px;
+    right: 153px;
+    bottom: 193px;
+    border-radius: 50%;
+    background: #ffe0a3;
+    box-shadow:
+        0 0 18px rgba(255, 227, 158, 0.90),
+        0 0 55px rgba(255, 188, 112, 0.75);
+    transform: translate(var(--scene-x), var(--scene-y));
+}
+
+.cloud {
+    position: absolute;
+    z-index: 4;
+    height: 18px;
+    border-radius: 999px;
+    background: rgba(255, 219, 177, 0.54);
+    filter: blur(0.2px);
+}
+
+.cloud span {
+    position: absolute;
+    bottom: 3px;
+    border-radius: 50%;
+    background: inherit;
+}
+
+.cloud span:nth-child(1) {
+    width: 34px;
+    height: 34px;
+    left: 18px;
+}
+
+.cloud span:nth-child(2) {
+    width: 48px;
+    height: 48px;
+    left: 42px;
+}
+
+.cloud span:nth-child(3) {
+    width: 30px;
+    height: 30px;
+    right: 14px;
+}
+
+.cloud-one {
+    width: 150px;
+    left: 45px;
+    top: 106px;
+    animation: cloud-drift 18s ease-in-out infinite alternate;
+}
+
+.cloud-two {
+    width: 110px;
+    right: 24px;
+    top: 76px;
+    opacity: 0.62;
+    transform: scale(0.72);
+    animation: cloud-drift 22s 2s ease-in-out infinite alternate-reverse;
+}
+
+.birds {
+    position: absolute;
+    z-index: 6;
+    width: 80px;
+    height: 40px;
+    right: 48px;
+    top: 148px;
+    opacity: 0.58;
+    animation: birds-cross 14s linear infinite;
+}
+
+.birds span {
+    position: absolute;
+    width: 14px;
+    height: 7px;
+    border-top: 2px solid #5d5a50;
+    border-radius: 50%;
+}
+
+.birds span::after {
+    content: "";
+    position: absolute;
+    left: 11px;
+    top: -2px;
+    width: 14px;
+    height: 7px;
+    border-top: 2px solid #5d5a50;
+    border-radius: 50%;
+}
+
+.birds span:nth-child(2) {
+    left: 32px;
+    top: 13px;
+    transform: scale(0.72);
+}
+
+.birds span:nth-child(3) {
+    left: 58px;
+    top: -5px;
+    transform: scale(0.55);
+}
+
+.mountains {
+    position: absolute;
+    z-index: 7;
+    left: -5%;
+    width: 110%;
+    bottom: 80px;
+    clip-path: polygon(0 65%, 10% 46%, 18% 58%, 29% 25%, 39% 55%, 49% 38%, 58% 62%, 69% 28%, 79% 55%, 89% 40%, 100% 58%, 100% 100%, 0 100%);
+}
+
+.mountains-back {
+    height: 160px;
+    background: linear-gradient(135deg, #777d67 0%, #9a8f72 55%, #7f8169 100%);
+    opacity: 0.82;
+    transform: translateX(var(--scene-x));
+}
+
+.mountains-back::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 27%, rgba(238, 210, 160, 0.28) 29%, transparent 34%);
+}
+
+.mountains-front {
+    z-index: 8;
+    height: 120px;
+    bottom: 55px;
+    background: linear-gradient(150deg, #5f6a58 0%, #7d8064 52%, #555f50 100%);
+    clip-path: polygon(0 48%, 12% 28%, 23% 55%, 35% 36%, 48% 62%, 61% 32%, 73% 58%, 86% 26%, 100% 50%, 100% 100%, 0 100%);
+    transform: translateX(calc(var(--scene-x) * -0.5));
+}
+
+.sunset-horizon {
+    position: absolute;
+    z-index: 9;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 98px;
+    background:
+        linear-gradient(180deg, rgba(119, 126, 104, 0.92), #596155 100%);
+    border-top: 1px solid rgba(255, 223, 159, 0.34);
+}
+
+.sunset-horizon::before {
+    content: "";
+    position: absolute;
+    left: 24%;
+    top: 8px;
+    width: 52%;
+    height: 30px;
+    background: radial-gradient(ellipse at top, rgba(255, 219, 150, 0.42), transparent 68%);
+    filter: blur(4px);
+}
+
+.sunset-horizon i {
+    position: absolute;
+    height: 1px;
+    border-radius: 50%;
+    background: rgba(255, 218, 151, 0.50);
+    animation: ripple-shimmer 4s ease-in-out infinite;
+}
+
+.sunset-horizon i:nth-child(1) { width: 90px; left: 210px; top: 18px; }
+.sunset-horizon i:nth-child(2) { width: 145px; left: 175px; top: 34px; animation-delay: -1s; }
+.sunset-horizon i:nth-child(3) { width: 60px; left: 235px; top: 50px; animation-delay: -2s; }
+.sunset-horizon i:nth-child(4) { width: 120px; left: 52px; top: 63px; animation-delay: -0.5s; }
+.sunset-horizon i:nth-child(5) { width: 130px; right: 38px; top: 58px; animation-delay: -1.5s; }
+
 .orbit {
     position: absolute;
     border: 1px solid rgba(111, 147, 79, 0.14);
@@ -1089,6 +1326,26 @@ body {
     50% { margin-top: -8px; }
 }
 
+@keyframes sunset-breathe {
+    0%, 100% { opacity: 0.82; transform: translate(var(--scene-x), var(--scene-y)) scale(1); }
+    50% { opacity: 1; transform: translate(var(--scene-x), var(--scene-y)) scale(1.08); }
+}
+
+@keyframes cloud-drift {
+    from { margin-left: -12px; }
+    to { margin-left: 18px; }
+}
+
+@keyframes birds-cross {
+    0%, 100% { transform: translateX(18px) translateY(4px); }
+    50% { transform: translateX(-34px) translateY(-8px); }
+}
+
+@keyframes ripple-shimmer {
+    0%, 100% { opacity: 0.22; transform: scaleX(0.88); }
+    50% { opacity: 0.72; transform: scaleX(1.08); }
+}
+
 footer {
     height: 110px;
     display: grid;
@@ -1225,6 +1482,67 @@ footer > p:last-child {
         height: 330px;
         margin-top: 20px;
     }
+
+    .sunset-scene {
+        width: 330px;
+        height: 300px;
+        right: -8px;
+        top: 22px;
+    }
+
+    .sun-glow {
+        width: 150px;
+        height: 150px;
+        right: 48px;
+        bottom: 72px;
+    }
+
+    .sun {
+        width: 52px;
+        height: 52px;
+        right: 97px;
+        bottom: 121px;
+    }
+
+    .cloud-one {
+        left: 24px;
+        top: 78px;
+        transform: scale(0.72);
+    }
+
+    .cloud-two {
+        right: 12px;
+        top: 48px;
+    }
+
+    .birds {
+        right: 16px;
+        top: 112px;
+        transform: scale(0.75);
+    }
+
+    .mountains {
+        bottom: 48px;
+    }
+
+    .mountains-back {
+        height: 120px;
+    }
+
+    .mountains-front {
+        height: 82px;
+        bottom: 34px;
+    }
+
+    .sunset-horizon {
+        height: 62px;
+    }
+
+    .sunset-horizon i:nth-child(1) { left: 135px; }
+    .sunset-horizon i:nth-child(2) { left: 110px; }
+    .sunset-horizon i:nth-child(3) { left: 150px; }
+    .sunset-horizon i:nth-child(4) { left: 28px; }
+    .sunset-horizon i:nth-child(5) { right: 18px; }
 
     .terminal-card {
         width: calc(100% - 20px);
@@ -1856,4 +2174,36 @@ body.dark-theme .quiz-card {
 body.dark-theme .primary-button.light {
     background: #edf3ec;
     color: #16221c;
+}
+
+.particle-heading {
+    position: relative;
+    isolation: isolate;
+}
+
+.particle-heading:hover,
+.particle-heading:hover em,
+.particle-heading:hover strong {
+    color: transparent;
+    transition: color 180ms ease;
+}
+
+.particle-heading .particle-canvas {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 180ms ease;
+}
+
+.particle-heading:hover .particle-canvas {
+    opacity: 1;
+}
+
+body.dark-theme .sunset-scene {
+    filter: saturate(0.72) brightness(0.72) contrast(1.08);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.32);
 }
