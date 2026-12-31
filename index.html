@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Git ko aasaan language mein seekho - commands, workflow aur real examples ke saath.">
+    <title>GitSeekho - Git ko aasaan banao</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    <div class="paper-grain" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <div class="floating-notes" aria-hidden="true">
+        <span>git add</span>
+        <span>main</span>
+        <span>commit</span>
+        <span>branch</span>
+    </div>
+
+    <header class="site-header">
+        <a class="brand" href="#top" aria-label="GitSeekho home">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32"><path d="M16 5v22M16 13l7-7M16 19l-7-7" /><circle cx="16" cy="5" r="3" /><circle cx="23" cy="6" r="3" /><circle cx="9" cy="12" r="3" /><circle cx="16" cy="27" r="3" /></svg>
+            </span>
+            <span>Git<span>Seekho</span></span>
+        </a>
+        <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false">
+            <span></span><span></span>
+        </button>
+        <nav class="nav-links" aria-label="Main navigation">
+            <a class="active" href="#top">Home</a>
+            <a href="#basics">Basics</a>
+            <a href="#workflow">Workflow</a>
+            <a href="#simulator">Practice</a>
+            <a href="#commands">Commands</a>
+            <a href="#quiz">Quiz</a>
+            <a href="#game">Game</a>
+        </nav>
+        <div class="header-actions">
+            <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+                <span class="theme-icon">&#9789;</span>
+            </button>
+            <a class="header-cta" href="#commands">Start Learning <span>&rarr;</span></a>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="hero-copy">
+                <div class="hero-kicker"><span></span> Version control, simplified</div>
+                <h1>Code ko build karo.<br><em>History ko master karo.</em></h1>
+                <p>Git ko real examples aur simple language mein seekho. Professional workflow ready ban jao - ek commit at a time.</p>
+                <div class="hero-actions">
+                    <a class="primary-button" href="#basics">Learning shuru karo <span>&rarr;</span></a>
+                    <a class="text-button" href="#workflow"><span class="play">&#9654;</span> Workflow dekho</a>
+                </div>
+                <div class="trust-row">
+                    <div class="avatars" aria-hidden="true">
+                        <span>AK</span><span>RS</span><span>MJ</span><span>+</span>
+                    </div>
+                    <p><strong>2,400+</strong><br>developers learning</p>
+                </div>
+            </div>
+
+            <div class="hero-visual" aria-label="Git workflow illustration">
+                <div class="sunset-scene" aria-hidden="true">
+                    <div class="sunset-sky"></div>
+                    <div class="sun-glow"></div>
+                    <div class="sun"></div>
+                    <div class="cloud cloud-one"><span></span><span></span><span></span></div>
+                    <div class="cloud cloud-two"><span></span><span></span><span></span></div>
+                    <div class="birds"><span></span><span></span><span></span></div>
+                    <div class="mountains mountains-back"></div>
+                    <div class="mountains mountains-front"></div>
+                    <div class="sunset-horizon">
+                        <i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                </div>
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="terminal-card">
+                    <div class="terminal-bar">
+                        <div class="terminal-dots"><span></span><span></span><span></span></div>
+                        <span>git-workflow</span>
+                        <div class="terminal-menu">•••</div>
+                    </div>
+                    <div class="terminal-body">
+                        <p><span class="prompt">~</span> <span class="muted">git init</span></p>
+                        <p class="success">Initialized empty Git repository</p>
+                        <p><span class="prompt">~</span> git add .</p>
+                        <p><span class="prompt">~</span> git commit -m <span class="string">"First commit"</span></p>
+                        <p class="commit-line">[main 1f4a8c2] First commit</p>
+                        <p><span class="prompt">~</span> git push origin main</p>
+                        <p class="push-line"><span class="pulse-dot"></span> Successfully pushed to origin</p>
+                    </div>
+                </div>
+
+                <div class="branch-card">
+                    <div class="branch-head"><span class="branch-icon"></span> main</div>
+                    <div class="commit-line-visual">
+                        <span class="node main-node"></span>
+                        <span class="line"></span>
+                        <span class="node"></span>
+                        <span class="line branch-line"></span>
+                        <span class="node feature-node"></span>
+                    </div>
+                    <div class="branch-labels"><span>initial</span><span>feature</span></div>
+                </div>
+
+                <div class="status-card">
+                    <span class="check-icon">&#10003;</span>
+                    <div><strong>Working tree clean</strong><small>No changes to commit</small></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="basics" id="basics">
+            <div class="section-heading">
+                <p class="section-kicker">01 / GET STARTED</p>
+                <h2>Git ke 3 core concepts</h2>
+                <p>Complex commands ke pehle, basics ko clearly samjho.</p>
+            </div>
+            <div class="concept-grid">
+                <article class="concept-card">
+                    <span class="card-number">01</span>
+                    <div class="concept-icon repository-icon">
+                        <svg viewBox="0 0 48 48"><rect x="9" y="10" width="30" height="28" rx="3"/><path d="M9 18h30M16 18v20M23 24h9M23 30h7"/></svg>
+                    </div>
+                    <h3>Repository</h3>
+                    <p>Ek project ki complete history aur files ka safe storage.</p>
+                    <code>git init</code>
+                </article>
+                <article class="concept-card featured">
+                    <span class="card-number">02</span>
+                    <div class="concept-icon commit-icon">
+                        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="7"/><path d="M17 24H6M42 24H31"/></svg>
+                    </div>
+                    <h3>Commit</h3>
+                    <p>Changes ka ek meaningful snapshot, jo kabhi kho nahi sakta.</p>
+                    <code>git commit -m "message"</code>
+                </article>
+                <article class="concept-card">
+                    <span class="card-number">03</span>
+                    <div class="concept-icon branch-icon-card">
+                        <svg viewBox="0 0 48 48"><circle cx="12" cy="12" r="4"/><circle cx="36" cy="12" r="4"/><circle cx="24" cy="36" r="4"/><path d="M12 16v5c0 5 12 5 12 11M36 16v5c0 5-12 5-12 11"/></svg>
+                    </div>
+                    <h3>Branch</h3>
+                    <p>Independent workspace jahan experiments bina risk ke ho sakte hain.</p>
+                    <code>git switch -c feature</code>
+                </article>
+            </div>
+        </section>
+
+        <section class="workflow" id="workflow">
+            <div class="workflow-copy">
+                <p class="section-kicker">02 / THE FLOW</p>
+                <h2>Simple workflow.<br>Powerful results.</h2>
+                <p>Har change inteen stages se guzarta hai. Inka order samajh lo, Git easy ho jayega.</p>
+                <a class="outline-button" href="#commands">Command guide dekho <span>&rarr;</span></a>
+            </div>
+            <div class="workflow-board">
+                <div class="stage">
+                    <div class="stage-top"><span>01</span><strong>Working Directory</strong></div>
+                    <div class="file-stack"><span></span><span></span><span></span></div>
+                    <code>git add</code>
+                </div>
+                <span class="stage-arrow">&rarr;</span>
+                <div class="stage">
+                    <div class="stage-top"><span>02</span><strong>Staging Area</strong></div>
+                    <div class="stage-files"><i></i><i></i><i></i></div>
+                    <code>git commit</code>
+                </div>
+                <span class="stage-arrow">&rarr;</span>
+                <div class="stage">
+                    <div class="stage-top"><span>03</span><strong>Repository</strong></div>
+                    <div class="commit-stack"><i></i><i></i><i></i></div>
+                    <code>git push</code>
+                </div>
+            </div>
+        </section>
+
+        <section class="simulator" id="simulator">
+            <div class="simulator-copy">
+                <p class="section-kicker">04 / INTERACTIVE LAB</p>
+                <h2>Apna pehla Git project banayein.</h2>
+                <p>Terminal mein commands type karein. Wrong command bhi seekhne ka hissa hai.</p>
+                <div class="lesson-progress">
+                    <div class="progress-meta"><span>Learning progress</span><strong id="progress-value">0%</strong></div>
+                    <div class="progress-track"><span id="lesson-progress"></span></div>
+                    <div class="lesson-checks">
+                        <button type="button" data-step="init">git init</button>
+                        <button type="button" data-step="add">git add</button>
+                        <button type="button" data-step="commit">git commit</button>
+                        <button type="button" data-step="push">git push</button>
+                    </div>
+                </div>
+            </div>
+            <div class="practice-terminal">
+                <div class="practice-bar"><span>GitSeekho Terminal</span><div><i></i><i></i><i></i></div></div>
+                <div id="practice-output" class="practice-output" aria-live="polite">
+                    <p>Repository ready hai. Type <strong>git init</strong> se shuru karein.</p>
+                </div>
+                <form id="git-form" class="git-form">
+                    <label for="git-input"><span>~</span></label>
+                    <input id="git-input" autocomplete="off" spellcheck="false" placeholder="git init">
+                    <button type="submit" aria-label="Run command">&rarr;</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="roadmap" id="roadmap">
+            <div class="section-heading">
+                <p class="section-kicker">05 / LEARNING ROADMAP</p>
+                <h2>Beginner se confident developer</h2>
+            </div>
+            <div class="roadmap-grid">
+                <article class="roadmap-card complete" data-roadmap="basics">
+                    <span>01</span><strong>Foundation</strong><p>Repositories, commits, status aur logs</p>
+                    <button type="button">Mark complete &#10003;</button>
+                </article>
+                <article class="roadmap-card" data-roadmap="branches">
+                    <span>02</span><strong>Branching</strong><p>Branches, switching, merging aur conflicts</p>
+                    <button type="button">Mark complete &#10003;</button>
+                </article>
+                <article class="roadmap-card" data-roadmap="team">
+                    <span>03</span><strong>Team Workflow</strong><p>Pull requests, remote aur GitHub</p>
+                    <button type="button">Mark complete &#10003;</button>
+                </article>
+                <article class="roadmap-card" data-roadmap="advanced">
+                    <span>04</span><strong>Advanced</strong><p>Rebase, stash, cherry-pick aur recovery</p>
+                    <button type="button">Mark complete &#10003;</button>
+                </article>
+            </div>
+        </section>
+
+        <section class="commands" id="commands">
+            <div class="section-heading">
+                <p class="section-kicker">06 / QUICK REFERENCE</p>
+                <h2>Commands jo roz kaam aayenge</h2>
+                <label class="command-search"><span>&#8981;</span><input id="command-search" type="search" placeholder="Search commands: merge, stash, branch..."></label>
+            </div>
+            <div class="command-grid">
+                <button class="command-row" type="button" data-command="git status">
+                    <span class="command-name"><strong>git status</strong><small>Project ki current state dekho</small></span>
+                    <span class="copy-label">Copy <span>⧉</span></span>
+                </button>
+                <button class="command-row" type="button" data-command="git add .">
+                    <span class="command-name"><strong>git add .</strong><small>Saari changes staging mein bhejo</small></span>
+                    <span class="copy-label">Copy <span>⧉</span></span>
+                </button>
+                <button class="command-row" type="button" data-command='git commit -m "Your message"'>
+                    <span class="command-name"><strong>git commit -m "message"</strong><small>Changes ka snapshot save karo</small></span>
+                    <span class="copy-label">Copy <span>⧉</span></span>
+                </button>
+                <button class="command-row" type="button" data-command="git push origin main">
+                    <span class="command-name"><strong>git push origin main</strong><small>Code remote par publish karo</small></span>
+                    <span class="copy-label">Copy <span>⧉</span></span>
+                </button>
+                <button class="command-row" type="button" data-command="git pull">
+                    <span class="command-name"><strong>git pull</strong><small>Latest remote changes lao</small></span>
+                    <span class="copy-label">Copy <span>⧉</span></span>
+                </button>
+                <button class="command-row" type="button" data-command="git switch -c new-feature">
+                    <span class="command-name"><strong>git switch -c new-feature</strong><small>Nayi branch banakar switch karo</small></span>
+                    <span class="copy-label">Copy <span>⧉</span></span>
+                </button>
+                <button class="command-row" type="button" data-command="git merge feature">
+                    <span class="command-name"><strong>git merge feature</strong><small>Branch ko current branch mein combine karo</small></span>
+                    <span class="copy-label">Copy <span>⧉</span></span>
+                </button>
+                <button class="command-row" type="button" data-command="git stash">
+                    <span class="command-name"><strong>git stash</strong><small>Unfinished changes temporarily safe rakho</small></span>
+                    <span class="copy-label">Copy <span>⧉</span></span>
+                </button>
+                <button class="command-row" type="button" data-command="git log --oneline">
+                    <span class="command-name"><strong>git log --oneline</strong><small>Commit history short format mein dekho</small></span>
+                    <span class="copy-label">Copy <span>⧉</span></span>
+                </button>
+                <button class="command-row" type="button" data-command="git reset --hard HEAD~1">
+                    <span class="command-name"><strong>git reset --hard HEAD~1</strong><small>Ek commit piche aur local changes discard</small></span>
+                    <span class="copy-label">Copy <span>⧉</span></span>
+                </button>
+            </div>
+        </section>
+
+        <section class="quiz-section" id="quiz">
+            <div class="section-heading">
+                <p class="section-kicker">07 / QUICK CHECK</p>
+                <h2>Apna Git &amp; GitHub IQ test karein</h2>
+            </div>
+            <div class="quiz-card">
+                <div class="quiz-categories" aria-label="Quiz category">
+                    <button type="button" class="active" data-category="all">Mixed</button>
+                    <button type="button" data-category="git">Git</button>
+                    <button type="button" data-category="github">GitHub</button>
+                </div>
+                <div class="quiz-progress"><span id="quiz-progress"></span></div>
+                <p class="quiz-count" id="quiz-count">Question 1 of 3</p>
+                <h3 id="quiz-question">Kaunsi command new commit banati hai?</h3>
+                <div id="quiz-options" class="quiz-options"></div>
+                <p id="quiz-explanation" class="quiz-explanation" hidden></p>
+                <div class="quiz-actions">
+                    <button id="quiz-next" class="primary-button" type="button" hidden>Next question <span>&rarr;</span></button>
+                    <button id="quiz-restart" class="quiz-restart" type="button" hidden>Try again <span>&#8635;</span></button>
+                </div>
+            </div>
+        </section>
+
+        <section class="game-section" id="game">
+            <div class="section-heading">
+                <p class="section-kicker">08 / MINI ARCADE</p>
+                <h2>Commit Pop</h2>
+                <p>Pop green commits, dodge bugs, aur build a crazy combo.</p>
+            </div>
+            <div class="game-shell">
+                <div class="game-hud">
+                    <div><span>Score</span><strong id="game-score">0</strong></div>
+                    <div><span>Combo</span><strong id="game-combo">x1</strong></div>
+                    <div><span>Time</span><strong id="game-time">30</strong></div>
+                    <button id="game-start" type="button">Let's play <span>&#9654;</span></button>
+                </div>
+                <div class="game-stage" id="game-stage">
+                    <div class="game-overlay" id="game-overlay">
+                        <span class="game-emoji" aria-hidden="true">&#9889;</span>
+                        <strong>Ready, commit?</strong>
+                        <p>Green = points. Bug = combo break.</p>
+                    </div>
+                    <div class="pop-grid" id="pop-grid" aria-label="Commit Pop game board"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq" id="faq">
+            <div class="section-heading">
+                <p class="section-kicker">09 / FAQ</p>
+                <h2>Common Git questions</h2>
+            </div>
+            <div class="faq-list">
+                <details>
+                    <summary>Git aur GitHub mein kya difference hai?</summary>
+                    <p>Git version-control software hai jo local machine par history manage karta hai. GitHub Git repositories ko cloud par host aur collaborate karne ke liye platform hai.</p>
+                </details>
+                <details>
+                    <summary>Commit aur push mein kya farq hai?</summary>
+                    <p>Commit changes ko local Git history mein save karta hai. Push local commits ko remote repository jaise GitHub par bhejta hai.</p>
+                </details>
+                <details>
+                    <summary>Merge conflict aaye to kya karein?</summary>
+                    <p>Pehle conflicted files open karein, desired code select aur conflict markers hatayein. Fir <code>git add</code> aur <code>git commit</code> run karein.</p>
+                </details>
+                <details>
+                    <summary>Kya galti se delete hua commit wapas aa sakta hai?</summary>
+                    <p>Haan. <code>git reflog</code> se unreachable commits ki list milegi aur desired commit ko branch par restore kiya ja sakta hai.</p>
+                </details>
+            </div>
+        </section>
+
+        <section class="final-cta">
+            <div>
+                <p>Ready to level up?</p>
+                <h2>Aaj apna pehla<br>commit banayein.</h2>
+            </div>
+            <a class="primary-button light" href="#basics">Git seekhna shuru karo <span>&rarr;</span></a>
+        </section>
+    </main>
+    <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">&uarr;</button>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <footer>
+        <a class="brand footer-brand" href="#top">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32"><path d="M16 5v22M16 13l7-7M16 19l-7-7" /><circle cx="16" cy="5" r="3" /><circle cx="23" cy="6" r="3" /><circle cx="9" cy="12" r="3" /><circle cx="16" cy="27" r="3" /></svg>
+            </span>
+            <span>Git<span>Seekho</span></span>
+        </a>
+        <button id="download-cheatsheet" class="cheatsheet-button" type="button">Download Cheatsheet &darr;</button>
+        <p>&copy; 2026 GitSeekho</p>
+    </footer>
+
+    <script>
+        const menuButton = document.querySelector(".menu-button");
+        const navLinks = document.querySelector(".nav-links");
+
+        menuButton.addEventListener("click", () => {
+            const open = menuButton.getAttribute("aria-expanded") === "true";
+            menuButton.setAttribute("aria-expanded", String(!open));
+            navLinks.classList.toggle("open");
+        });
+
+        navLinks.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("open");
+                menuButton.setAttribute("aria-expanded", "false");
+            });
+        });
+
+        document.querySelectorAll(".command-row").forEach((row) => {
+            row.addEventListener("click", async () => {
+                await navigator.clipboard.writeText(row.dataset.command);
+                const label = row.querySelector(".copy-label");
+                label.innerHTML = "Copied <span>&#10003;</span>";
+                showToast("Command copied!");
+                setTimeout(() => {
+                    label.innerHTML = "Copy <span>⧉</span>";
+                }, 1600);
+            });
+        });
+
+        const revealItems = document.querySelectorAll(
+            ".section-heading, .concept-card, .workflow-copy, .workflow-board, .command-row, .final-cta"
+        );
+        revealItems.forEach((item) => item.classList.add("reveal"));
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealItems.forEach((item) => revealObserver.observe(item));
+
+        const cursorGlow = document.querySelector(".cursor-glow");
+        window.addEventListener("pointermove", (event) => {
+            cursorGlow.style.setProperty("--cursor-x", `${event.clientX}px`);
+            cursorGlow.style.setProperty("--cursor-y", `${event.clientY}px`);
+        });
+
+        document.querySelectorAll(".concept-card, .stage, .terminal-card").forEach((card) => {
+            card.addEventListener("pointermove", (event) => {
+                const rect = card.getBoundingClientRect();
+                const x = (event.clientX - rect.left) / rect.width - 0.5;
+                const y = (event.clientY - rect.top) / rect.height - 0.5;
+                card.style.transform = `perspective(900px) rotateX(${y * -4}deg) rotateY(${x * 4}deg) translateY(-3px)`;
+            });
+            card.addEventListener("pointerleave", () => {
+                card.style.transform = "";
+            });
+        });
+
+        const heroVisual = document.querySelector(".hero-visual");
+        const sunsetScene = document.querySelector(".sunset-scene");
+        heroVisual.addEventListener("pointermove", (event) => {
+            const rect = heroVisual.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width - 0.5;
+            const y = (event.clientY - rect.top) / rect.height - 0.5;
+            sunsetScene.style.setProperty("--scene-x", `${x * 12}px`);
+            sunsetScene.style.setProperty("--scene-y", `${y * 8}px`);
+        });
+        heroVisual.addEventListener("pointerleave", () => {
+            sunsetScene.style.setProperty("--scene-x", "0px");
+            sunsetScene.style.setProperty("--scene-y", "0px");
+        });
+
+        const particleHeadings = [...document.querySelectorAll("h1, h2, h3")];
+        const particleInstances = [];
+
+        class HeadingParticles {
+            constructor(element) {
+                this.element = element;
+                this.canvas = document.createElement("canvas");
+                this.canvas.className = "particle-canvas";
+                this.canvas.setAttribute("aria-hidden", "true");
+                element.classList.add("particle-heading");
+                element.appendChild(this.canvas);
+                this.context = this.canvas.getContext("2d");
+                this.particles = [];
+                this.pointer = { x: -1000, y: -1000, active: false };
+                this.frame = null;
+                this.reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+                element.addEventListener("pointerenter", (event) => {
+                    const rect = this.canvas.getBoundingClientRect();
+                    this.pointer.x = event.clientX - rect.left;
+                    this.pointer.y = event.clientY - rect.top;
+                    this.activate();
+                });
+                element.addEventListener("pointermove", (event) => {
+                    const rect = this.canvas.getBoundingClientRect();
+                    this.pointer.x = event.clientX - rect.left;
+                    this.pointer.y = event.clientY - rect.top;
+                    this.pointer.active = true;
+                });
+                element.addEventListener("pointerleave", () => {
+                    this.deactivate();
+                });
+
+                this.build();
+            }
+
+            build() {
+                const rect = this.element.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
+
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                this.canvas.width = Math.round(rect.width * dpr);
+                this.canvas.height = Math.round(rect.height * dpr);
+                this.canvas.style.width = `${rect.width}px`;
+                this.canvas.style.height = `${rect.height}px`;
+
+                const offscreen = document.createElement("canvas");
+                offscreen.width = Math.round(rect.width);
+                offscreen.height = Math.round(rect.height);
+                const offContext = offscreen.getContext("2d", { willReadFrequently: true });
+
+                const style = getComputedStyle(this.element);
+                const fontWeight = style.fontWeight || "700";
+                const fontFamily = style.fontFamily || "Manrope, sans-serif";
+                offContext.textAlign = "left";
+                offContext.textBaseline = "top";
+                offContext.font = `${fontWeight} ${style.fontSize} ${fontFamily}`;
+
+                const lineHeight = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.05;
+                const paddingLeft = parseFloat(style.paddingLeft) || 0;
+                const paddingTop = parseFloat(style.paddingTop) || 0;
+                const text = (this.element.innerText || "").trim();
+                const explicitLines = text.split("\n").filter(Boolean);
+                const lines = [];
+
+                explicitLines.forEach((line) => {
+                    if (offContext.measureText(line).width <= rect.width - paddingLeft) {
+                        lines.push({ text: line, color: this.element.matches("em") ? "#6f934f" : null });
+                        return;
+                    }
+                    const words = line.split(/\s+/);
+                    let current = "";
+                    words.forEach((word) => {
+                        const test = current ? `${current} ${word}` : word;
+                        if (offContext.measureText(test).width > rect.width - paddingLeft && current) {
+                            lines.push({ text: current, color: null });
+                            current = word;
+                        } else {
+                            current = test;
+                        }
+                    });
+                    if (current) lines.push({ text: current, color: null });
+                });
+
+                if (this.element.tagName === "H1") {
+                    lines.length = 0;
+                    const h1Lines = [...this.element.querySelectorAll(":scope > text"), this.element];
+                    const directText = [...this.element.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE)
+                        .map((node) => node.textContent.trim()).filter(Boolean);
+                    const em = this.element.querySelector("em");
+                    if (directText[0]) lines.push({ text: directText[0].replace(/\s+/g, " "), color: null });
+                    if (em) lines.push({ text: em.textContent.trim(), color: "#6f934f" });
+                }
+
+                lines.forEach((line, index) => {
+                    offContext.fillStyle = line.color || getComputedStyle(this.element).getPropertyValue("--particle-color").trim() || "#16221c";
+                    offContext.fillText(line.text, paddingLeft, paddingTop + index * lineHeight);
+                });
+
+                const image = offContext.getImageData(0, 0, offscreen.width, offscreen.height);
+                const step = rect.width < 500 ? 5 : 6;
+                const newParticles = [];
+
+                for (let y = 0; y < offscreen.height; y += step) {
+                    for (let x = 0; x < offscreen.width; x += step) {
+                        if (image.data[(y * offscreen.width + x) * 4 + 3] > 128) {
+                            const targetX = x;
+                            const targetY = y;
+                            newParticles.push({
+                                x: targetX + (Math.random() - 0.5) * rect.width * 0.7,
+                                y: targetY + (Math.random() - 0.5) * 180,
+                                targetX,
+                                targetY,
+                                vx: 0,
+                                vy: 0,
+                                size: rect.width < 500 ? 1.1 : 1.35,
+                                phase: Math.random() * Math.PI * 2
+                            });
+                        }
+                    }
+                }
+
+                this.particles = newParticles;
+                if (this.pointer.active) this.activate();
+                else this.clear();
+            }
+
+            activate() {
+                this.pointer.active = true;
+                this.particles.forEach((particle) => {
+                    particle.x = particle.targetX + (Math.random() - 0.5) * this.element.clientWidth * 0.3;
+                    particle.y = particle.targetY + (Math.random() - 0.5) * 90;
+                    particle.vx = 0;
+                    particle.vy = 0;
+                });
+                if (this.reducedMotion) this.drawStatic();
+                else this.animate();
+            }
+
+            deactivate() {
+                this.pointer.active = false;
+                this.pointer.x = -1000;
+                this.pointer.y = -1000;
+                if (this.frame) cancelAnimationFrame(this.frame);
+                this.frame = null;
+                this.clear();
+            }
+
+            clear() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                this.context.setTransform(dpr, 0, 0, dpr, 0, 0);
+                this.context.clearRect(0, 0, this.canvas.width / dpr, this.canvas.height / dpr);
+            }
+
+            animate() {
+                if (this.frame) cancelAnimationFrame(this.frame);
+                const context = this.context;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const draw = () => {
+                    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    context.clearRect(0, 0, this.canvas.width / dpr, this.canvas.height / dpr);
+
+                    this.particles.forEach((particle) => {
+                        const dx = particle.x - this.pointer.x;
+                        const dy = particle.y - this.pointer.y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        if (this.pointer.active && distance < 42) {
+                            const force = (42 - distance) / 42;
+                            particle.vx += (dx / (distance || 1)) * force * 1.8;
+                            particle.vy += (dy / (distance || 1)) * force * 1.8;
+                        }
+
+                        particle.vx += (particle.targetX - particle.x) * 0.035;
+                        particle.vy += (particle.targetY - particle.y) * 0.035;
+                        particle.vx *= 0.82;
+                        particle.vy *= 0.82;
+                        particle.x += particle.vx;
+                        particle.y += particle.vy;
+
+                        context.fillStyle = document.body.classList.contains("dark-theme")
+                            ? "rgba(191, 211, 170, 0.88)"
+                            : "rgba(111, 147, 79, 0.82)";
+                        context.beginPath();
+                        context.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+                        context.fill();
+                    });
+
+                    this.frame = requestAnimationFrame(draw);
+                };
+                draw();
+            }
+
+            drawStatic() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                this.context.setTransform(dpr, 0, 0, dpr, 0, 0);
+                this.context.clearRect(0, 0, this.canvas.width / dpr, this.canvas.height / dpr);
+                this.particles.forEach((particle) => {
+                    this.context.fillStyle = document.body.classList.contains("dark-theme")
+                        ? "rgba(191, 211, 170, 0.88)"
+                        : "rgba(111, 147, 79, 0.82)";
+                    this.context.beginPath();
+                    this.context.arc(particle.targetX, particle.targetY, particle.size, 0, Math.PI * 2);
+                    this.context.fill();
+                });
+            }
+        }
+
+        particleHeadings.forEach((heading) => {
+            if (heading.offsetParent !== null) particleInstances.push(new HeadingParticles(heading));
+        });
+
+        let particleResizeTimer;
+        window.addEventListener("resize", () => {
+            clearTimeout(particleResizeTimer);
+            particleResizeTimer = setTimeout(() => {
+                particleInstances.forEach((instance) => instance.build());
+            }, 180);
+        });
+
+        const themeToggleForParticles = document.querySelector(".theme-toggle");
+        themeToggleForParticles.addEventListener("click", () => {
+            requestAnimationFrame(() => particleInstances.forEach((instance) => instance.reducedMotion
+                ? instance.drawStatic()
+                : null));
+        });
+
+        const toast = document.getElementById("toast");
+        let toastTimer;
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+        }
+
+        const themeToggle = document.querySelector(".theme-toggle");
+        const savedTheme = localStorage.getItem("gitseekho-theme");
+        if (savedTheme === "dark") document.body.classList.add("dark-theme");
+        themeToggle.addEventListener("click", () => {
+            document.body.classList.toggle("dark-theme");
+            const dark = document.body.classList.contains("dark-theme");
+            localStorage.setItem("gitseekho-theme", dark ? "dark" : "light");
+            themeToggle.querySelector(".theme-icon").innerHTML = dark ? "&#9728;" : "&#9789;";
+            showToast(dark ? "Dark mode on" : "Light mode on");
+        });
+
+        const scrollProgress = document.querySelector(".scroll-progress span");
+        const backToTop = document.getElementById("back-to-top");
+        function updatePageChrome() {
+            const height = document.documentElement.scrollHeight - window.innerHeight;
+            scrollProgress.style.width = `${height > 0 ? (window.scrollY / height) * 100 : 0}%`;
+            backToTop.classList.toggle("show", window.scrollY > 700);
+        }
+        window.addEventListener("scroll", updatePageChrome, { passive: true });
+        backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+        const sectionLinks = [...document.querySelectorAll(".nav-links a")];
+        const sections = sectionLinks
+            .map((link) => document.querySelector(link.getAttribute("href")))
+            .filter(Boolean);
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    sectionLinks.forEach((link) => {
+                        link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
+                    });
+                }
+            });
+        }, { rootMargin: "-35% 0px -55% 0px" });
+        sections.forEach((section) => navObserver.observe(section));
+
+        const gitForm = document.getElementById("git-form");
+        const gitInput = document.getElementById("git-input");
+        const practiceOutput = document.getElementById("practice-output");
+        const completedSteps = new Set(JSON.parse(localStorage.getItem("gitseekho-steps") || "[]"));
+
+        function appendOutput(command, response, type = "") {
+            practiceOutput.insertAdjacentHTML("beforeend", `<p class="${type}"><span class="prompt">~</span> ${command}</p><p>${response}</p>`);
+            practiceOutput.scrollTop = practiceOutput.scrollHeight;
+        }
+
+        function updateProgress() {
+            const percent = Math.round((completedSteps.size / 4) * 100);
+            document.getElementById("lesson-progress").style.width = `${percent}%`;
+            document.getElementById("progress-value").textContent = `${percent}%`;
+            document.querySelectorAll(".lesson-checks button").forEach((button) => {
+                button.classList.toggle("done", completedSteps.has(button.dataset.step));
+            });
+            localStorage.setItem("gitseekho-steps", JSON.stringify([...completedSteps]));
+        }
+
+        gitForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const command = gitInput.value.trim();
+            gitInput.value = "";
+            if (!command) return;
+            if (command === "git init") {
+                appendOutput(command, "Initialized empty Git repository.", "success");
+                completedSteps.add("init");
+            } else if (command === "git add ." || command === "git add") {
+                appendOutput(command, "Changes added to the staging area.", "success");
+                completedSteps.add("add");
+            } else if (command.startsWith("git commit")) {
+                appendOutput(command, 'Created commit: "First commit".', "success");
+                completedSteps.add("commit");
+            } else if (command.startsWith("git push")) {
+                appendOutput(command, "Successfully pushed changes to origin/main.", "success");
+                completedSteps.add("push");
+            } else if (command === "git status") {
+                appendOutput(command, "On branch main — working tree clean.", "");
+            } else if (command === "clear") {
+                practiceOutput.innerHTML = "";
+                return;
+            } else {
+                appendOutput(command, "Command nahi samjhi. Available: git init, git add ., git commit -m, git push, git status", "error");
+            }
+            updateProgress();
+        });
+        updateProgress();
+
+        document.querySelectorAll(".lesson-checks button").forEach((button) => {
+            button.addEventListener("click", () => {
+                completedSteps.add(button.dataset.step);
+                updateProgress();
+                showToast("Lesson progress saved");
+            });
+        });
+
+        document.querySelectorAll(".roadmap-card").forEach((card) => {
+            const key = `roadmap-${card.dataset.roadmap}`;
+            if (localStorage.getItem(key) === "done") card.classList.add("complete");
+            card.querySelector("button").addEventListener("click", () => {
+                card.classList.toggle("complete");
+                localStorage.setItem(key, card.classList.contains("complete") ? "done" : "pending");
+                showToast(card.classList.contains("complete") ? "Roadmap step complete" : "Marked incomplete");
+            });
+        });
+
+        const commandSearch = document.getElementById("command-search");
+        commandSearch.addEventListener("input", () => {
+            const query = commandSearch.value.toLowerCase();
+            document.querySelectorAll(".command-row").forEach((row) => {
+                row.hidden = !row.textContent.toLowerCase().includes(query);
+            });
+        });
+
+        document.getElementById("download-cheatsheet").addEventListener("click", () => {
+            const text = "GitSeekho Cheatsheet\n\ngit init\ngit status\ngit add .\ngit commit -m \"message\"\ngit push origin main\ngit pull\ngit switch -c branch-name\ngit merge branch-name\ngit stash\ngit log --oneline\ngit reflog";
+            const url = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "gitseekho-cheatsheet.txt";
+            link.click();
+            URL.revokeObjectURL(url);
+            showToast("Cheatsheet downloaded");
+        });
+
+        const quiz = [
+            { category: "git", question: "Kaunsi command new commit banati hai?", options: ["git add", 'git commit -m "msg"', "git push"], answer: 1, explanation: 'git commit staged changes ko local repository history mein save karta hai.' },
+            { category: "git", question: "Remote changes local project mein lane ke liye?", options: ["git pull", "git clone", "git status"], answer: 0, explanation: "git pull remote se latest commits fetch aur merge karta hai." },
+            { category: "git", question: "Nayi branch banakar switch karne ka command?", options: ["git merge", "git switch -c feature", "git stash"], answer: 1, explanation: "git switch -c feature ek nayi feature branch banata hai aur us par switch karta hai." },
+            { category: "git", question: "Working tree ki current state kaise dekhen?", options: ["git log", "git status", "git init"], answer: 1, explanation: "git status modified, staged aur untracked files dikhata hai." },
+            { category: "git", question: "Conflicted merge resolve karne ke baad kya karein?", options: ["git add . aur git commit", "git clone aur git pull", "git stash aur git push"], answer: 0, explanation: "Resolved files ko staging area mein add karein, phir merge commit banayein." },
+            { category: "git", question: "Unfinished changes temporarily safe rakhne ka command?", options: ["git stash", "git reset", "git branch"], answer: 0, explanation: "git stash local unfinished changes ko temporarily save karta hai." },
+            { category: "github", question: "Git aur GitHub mein kya farq hai?", options: ["Dono ek hi tool hain", "Git VCS hai, GitHub hosting platform hai", "GitHub bina internet ka Git hai"], answer: 1, explanation: "Git version control software hai; GitHub repositories ko online host aur collaborate karta hai." },
+            { category: "github", question: "GitHub par branch changes review aur merge karne ka feature?", options: ["Pull Request", "Repository Secret", "GitHub Actions"], answer: 0, explanation: "Pull Request code changes discuss, review aur target branch mein merge karne deta hai." },
+            { category: "github", question: "Nayi remote copy ko computer par lane ke liye?", options: ["git fork", "git clone", "git branch"], answer: 1, explanation: "git clone remote repository ki complete working copy local machine par banata hai." },
+            { category: "github", question: "Code ko automatically test karne ke liye GitHub feature?", options: ["GitHub Pages", "GitHub Actions", "GitHub Gist"], answer: 1, explanation: "GitHub Actions workflows automate tests, builds aur deployments." }
+        ];
+        let quizIndex = 0;
+        let quizScore = 0;
+        let activeQuiz = quiz;
+        const quizQuestion = document.getElementById("quiz-question");
+        const quizOptions = document.getElementById("quiz-options");
+        const quizCount = document.getElementById("quiz-count");
+        const quizProgress = document.getElementById("quiz-progress");
+        const quizNext = document.getElementById("quiz-next");
+        const quizRestart = document.getElementById("quiz-restart");
+        const quizExplanation = document.getElementById("quiz-explanation");
+
+        function startQuiz(category) {
+            activeQuiz = category === "all" ? quiz : quiz.filter((item) => item.category === category);
+            quizIndex = 0;
+            quizScore = 0;
+            quizRestart.hidden = true;
+            renderQuiz();
+        }
+
+        function renderQuiz() {
+            const item = activeQuiz[quizIndex];
+            quizCount.textContent = `Question ${quizIndex + 1} of ${activeQuiz.length}`;
+            quizProgress.style.width = `${((quizIndex + 1) / activeQuiz.length) * 100}%`;
+            quizQuestion.textContent = item.question;
+            quizOptions.innerHTML = "";
+            quizExplanation.hidden = true;
+            quizNext.hidden = true;
+            item.options.forEach((option, index) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.textContent = option;
+                button.addEventListener("click", () => {
+                    [...quizOptions.children].forEach((child) => child.disabled = true);
+                    if (index === item.answer) {
+                        button.classList.add("correct");
+                        quizScore++;
+                    } else {
+                        button.classList.add("wrong");
+                        quizOptions.children[item.answer].classList.add("correct");
+                    }
+                    quizExplanation.textContent = item.explanation;
+                    quizExplanation.hidden = false;
+                    quizNext.hidden = false;
+                    quizNext.innerHTML = quizIndex === activeQuiz.length - 1 ? "See result <span>&rarr;</span>" : "Next question <span>&rarr;</span>";
+                });
+                quizOptions.appendChild(button);
+            });
+            const quizInstance = particleInstances.find((instance) => instance.element === quizQuestion);
+            if (quizInstance) requestAnimationFrame(() => quizInstance.build());
+        }
+
+        quizNext.addEventListener("click", () => {
+            quizIndex++;
+            if (quizIndex < activeQuiz.length) {
+                renderQuiz();
+            } else {
+                quizCount.textContent = "Quiz complete";
+                quizProgress.style.width = "100%";
+                quizQuestion.textContent = `Aapne ${quizScore}/${activeQuiz.length} answers correct kiye!`;
+                quizOptions.innerHTML = "";
+                quizExplanation.textContent = quizScore === activeQuiz.length ? "Excellent! Aapke Git aur GitHub fundamentals strong hain." : "Achha start hai. Retry karein aur concepts ko aur solid karein.";
+                quizExplanation.hidden = false;
+                quizNext.hidden = true;
+                quizRestart.hidden = false;
+                showToast(quizScore === activeQuiz.length ? "Perfect score!" : "Progress saved - keep learning!");
+            }
+        });
+        quizRestart.addEventListener("click", () => startQuiz(document.querySelector(".quiz-categories .active").dataset.category));
+        document.querySelectorAll(".quiz-categories button").forEach((button) => {
+            button.addEventListener("click", () => {
+                document.querySelectorAll(".quiz-categories button").forEach((item) => item.classList.remove("active"));
+                button.classList.add("active");
+                startQuiz(button.dataset.category);
+            });
+        });
+
+        const gameOverlay = document.getElementById("game-overlay");
+        const gameStart = document.getElementById("game-start");
+        const gameScore = document.getElementById("game-score");
+        const gameCombo = document.getElementById("game-combo");
+        const gameTime = document.getElementById("game-time");
+        const popGrid = document.getElementById("pop-grid");
+        let gamePlaying = false;
+        let gameScoreValue = 0;
+        let gameComboValue = 1;
+        let bestComboValue = 1;
+        let gameTimeValue = 30;
+        let gameTimer = null;
+        let gameSpawnTimer = null;
+
+        popGrid.innerHTML = Array.from({ length: 9 }, (_, index) =>
+            `<button class="pop-cell" type="button" data-index="${index}" aria-label="Empty game cell"><span></span></button>`
+        ).join("");
+
+        function clearPopCells() {
+            popGrid.querySelectorAll(".pop-cell").forEach((cell) => {
+                cell.className = "pop-cell";
+                cell.disabled = true;
+                cell.querySelector("span").textContent = "";
+            });
+        }
+
+        function spawnPop() {
+            if (!gamePlaying) return;
+            clearPopCells();
+            const count = gameTimeValue < 10 ? 3 : 2;
+            const indexes = [...Array(9).keys()].sort(() => Math.random() - 0.5).slice(0, count);
+            indexes.forEach((index, position) => {
+                const cell = popGrid.querySelector(`[data-index="${index}"]`);
+                const isBug = position === 0 && Math.random() < 0.38;
+                cell.className = `pop-cell ${isBug ? "bug" : "commit"} pop-in`;
+                cell.disabled = false;
+                cell.querySelector("span").textContent = isBug ? "!" : "+";
+                cell.dataset.kind = isBug ? "bug" : "commit";
+            });
+        }
+
+        function startGame() {
+            clearInterval(gameTimer);
+            clearInterval(gameSpawnTimer);
+            gamePlaying = true;
+            gameScoreValue = 0;
+            gameComboValue = 1;
+            bestComboValue = 1;
+            gameTimeValue = 30;
+            gameScore.textContent = "0";
+            gameCombo.textContent = "x1";
+            gameTime.textContent = "30";
+            gameStart.innerHTML = "Restart <span>&#8635;</span>";
+            gameOverlay.classList.add("hidden");
+            spawnPop();
+            gameTimer = setInterval(() => {
+                gameTimeValue--;
+                gameTime.textContent = String(gameTimeValue);
+                if (gameTimeValue <= 0) endGame();
+            }, 1000);
+            gameSpawnTimer = setInterval(spawnPop, 720);
+        }
+
+        function endGame() {
+            if (!gamePlaying) return;
+            gamePlaying = false;
+            clearInterval(gameTimer);
+            clearInterval(gameSpawnTimer);
+            clearPopCells();
+            gameOverlay.classList.remove("hidden");
+            gameOverlay.innerHTML = `<span class="game-emoji" aria-hidden="true">&#127881;</span><strong>${gameScoreValue >= 500 ? "Commit legend!" : "Nice run!"}</strong><p>Score: ${gameScoreValue} · Best combo: x${bestComboValue}</p>`;
+            gameStart.innerHTML = "Play again <span>&#8635;</span>";
+        }
+
+        popGrid.addEventListener("click", (event) => {
+            const cell = event.target.closest(".pop-cell");
+            if (!gamePlaying || !cell || cell.disabled) return;
+            if (cell.dataset.kind === "commit") {
+                gameScoreValue += 10 * gameComboValue;
+                gameComboValue = Math.min(5, gameComboValue + 1);
+                bestComboValue = Math.max(bestComboValue, gameComboValue);
+                gameScore.textContent = String(gameScoreValue);
+                gameCombo.textContent = `x${gameComboValue}`;
+                cell.className = "pop-cell popped";
+            } else {
+                gameComboValue = 1;
+                gameCombo.textContent = "x1";
+                gameScoreValue = Math.max(0, gameScoreValue - 30);
+                gameScore.textContent = String(gameScoreValue);
+                cell.className = "pop-cell bug-hit";
+            }
+            cell.disabled = true;
+        });
+
+        gameStart.addEventListener("click", startGame);
+        renderQuiz();
+    </script>
+</body>
+</html>
