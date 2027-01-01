@@ -33,6 +33,7 @@
         </button>
         <nav class="nav-links" aria-label="Main navigation">
             <a class="active" href="#top">Home</a>
+            <a href="#progress">My progress</a>
             <a href="#basics">Basics</a>
             <a href="#workflow">Workflow</a>
             <a href="#simulator">Practice</a>
@@ -151,6 +152,42 @@
                     <h3>Branch</h3>
                     <p>Independent workspace jahan experiments bina risk ke ho sakte hain.</p>
                     <code>git switch -c feature</code>
+                </article>
+            </div>
+        </section>
+
+        <section class="progress-dashboard" id="progress" aria-labelledby="progress-title">
+            <div class="dashboard-header">
+                <div>
+                    <p class="section-kicker">YOUR LEARNING SPACE</p>
+                    <h2 id="progress-title">Small wins. Real Git confidence.</h2>
+                    <p class="dashboard-intro">Your learning progress stays saved in this browser.</p>
+                </div>
+                <div class="dashboard-overview">
+                    <div class="dashboard-overview-meta">
+                        <span>Overall progress</span>
+                        <strong id="dashboard-overall">0%</strong>
+                    </div>
+                    <div class="dashboard-progress-track" role="progressbar" aria-label="Overall learning progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="dashboard-progress"></span></div>
+                    <p id="dashboard-milestones" role="status" aria-live="polite">0 of 9 milestones complete</p>
+                </div>
+            </div>
+            <div class="dashboard-stats">
+                <article class="dashboard-stat">
+                    <span class="dashboard-stat-icon" aria-hidden="true">01</span>
+                    <div><p>Lesson steps</p><strong id="dashboard-lessons">0 / 4</strong></div>
+                </article>
+                <article class="dashboard-stat">
+                    <span class="dashboard-stat-icon" aria-hidden="true">02</span>
+                    <div><p>Learning paths</p><strong id="dashboard-paths">0 / 3</strong></div>
+                </article>
+                <article class="dashboard-stat">
+                    <span class="dashboard-stat-icon" aria-hidden="true">03</span>
+                    <div><p>Practice challenges</p><strong id="dashboard-challenges">0 / 2</strong></div>
+                </article>
+                <article class="dashboard-stat dashboard-score">
+                    <span class="dashboard-stat-icon" aria-hidden="true">&#9733;</span>
+                    <div><p>Best quiz score</p><strong id="dashboard-best-quiz">Not attempted</strong></div>
                 </article>
             </div>
         </section>
@@ -693,6 +730,31 @@
             toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
         }
 
+        let storageWarningShown = false;
+        function warnStorageUnavailable() {
+            if (storageWarningShown) return;
+            storageWarningShown = true;
+            showToast("Browser storage is unavailable; progress may not be saved.");
+        }
+
+        function readStoredValue(key) {
+            try {
+                return localStorage.getItem(key);
+            } catch {
+                warnStorageUnavailable();
+                return null;
+            }
+        }
+
+        function writeStoredValue(key, value) {
+            try {
+                localStorage.setItem(key, value);
+                return true;
+            } catch {
+                warnStorageUnavailable();
+                return false;
+            }
+        }
         const themeToggle = document.querySelector(".theme-toggle");
         const savedTheme = localStorage.getItem("gitseekho-theme");
         if (savedTheme === "dark") document.body.classList.add("dark-theme");
@@ -732,7 +794,48 @@
         const gitForm = document.getElementById("git-form");
         const gitInput = document.getElementById("git-input");
         const practiceOutput = document.getElementById("practice-output");
-        const completedSteps = new Set(JSON.parse(localStorage.getItem("gitseekho-steps") || "[]"));
+        function readStoredArray(key) {
+            const value = readStoredValue(key);
+            if (!value) return [];
+            try {
+                const parsed = JSON.parse(value);
+                return Array.isArray(parsed) ? parsed : [];
+            } catch {
+                return [];
+            }
+        }
+
+        const validLessonSteps = new Set(["init", "add", "commit", "push"]);
+        const completedSteps = new Set(readStoredArray("gitseekho-steps").filter((step) => validLessonSteps.has(step)));
+        const completedPaths = new Set();
+        const savedQuizScore = readStoredValue("gitseekho-quiz-best");
+        let quizBest = savedQuizScore !== null && /^\d{1,3}$/.test(savedQuizScore) &&
+            Number(savedQuizScore) <= 100 ? Number(savedQuizScore) : null;
+        const savedResolution = readStoredValue("gitseekho-branch-resolution");
+        const resolvedLines = {
+            main: 'message = "Hello from main"',
+            feature: 'message = "Hello from feature"',
+            both: 'message = "Hello from main and feature"'
+        };
+        let branchLabCompleted = Object.hasOwn(resolvedLines, savedResolution);
+
+        function updateDashboard() {
+            const pathTotal = document.querySelectorAll(".path-card").length;
+            const challenges = Number(branchLabCompleted) + Number(quizBest !== null);
+            const totalMilestones = 4 + pathTotal + 2;
+            const completedMilestones = completedSteps.size + completedPaths.size + challenges;
+            const percentage = Math.round((completedMilestones / totalMilestones) * 100);
+            document.getElementById("dashboard-overall").textContent = `${percentage}%`;
+            document.getElementById("dashboard-progress").style.width = `${percentage}%`;
+            document.querySelector(".dashboard-progress-track").setAttribute("aria-valuenow", String(percentage));
+            document.getElementById("dashboard-milestones").textContent =
+                `${completedMilestones} of ${totalMilestones} milestones complete`;
+            document.getElementById("dashboard-lessons").textContent = `${completedSteps.size} / 4`;
+            document.getElementById("dashboard-paths").textContent = `${completedPaths.size} / ${pathTotal}`;
+            document.getElementById("dashboard-challenges").textContent = `${challenges} / 2`;
+            document.getElementById("dashboard-best-quiz").textContent =
+                quizBest === null ? "Not attempted" : `${quizBest}%`;
+        }
 
         function appendOutput(command, response, type = "") {
             practiceOutput.insertAdjacentHTML("beforeend", `<p class="${type}"><span class="prompt">~</span> ${command}</p><p>${response}</p>`);
@@ -746,7 +849,8 @@
             document.querySelectorAll(".lesson-checks button").forEach((button) => {
                 button.classList.toggle("done", completedSteps.has(button.dataset.step));
             });
-            localStorage.setItem("gitseekho-steps", JSON.stringify([...completedSteps]));
+            writeStoredValue("gitseekho-steps", JSON.stringify([...completedSteps]));
+            updateDashboard();
         }
 
         gitForm.addEventListener("submit", (event) => {
@@ -891,6 +995,10 @@
                 quizExplanation.hidden = false;
                 quizNext.hidden = true;
                 quizRestart.hidden = false;
+                const score = Math.round((quizScore / activeQuiz.length) * 100);
+                quizBest = quizBest === null ? score : Math.max(quizBest, score);
+                writeStoredValue("gitseekho-quiz-best", String(quizBest));
+                updateDashboard();
                 showToast(quizScore === activeQuiz.length ? "Perfect score!" : "Progress saved - keep learning!");
             }
         });
