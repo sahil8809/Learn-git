@@ -2674,3 +2674,501 @@ body.dark-theme .sunset-scene {
     color: white !important;
 }
 
+.branch-lab {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 8px 28px 110px;
+}
+
+.branch-lab-heading {
+    max-width: 680px;
+    margin-bottom: 28px;
+}
+
+.branch-lab-heading h2 {
+    margin: 12px 0;
+    font: 800 clamp(34px, 4vw, 52px)/1.08 "Manrope", sans-serif;
+    letter-spacing: -0.05em;
+}
+
+.branch-lab-heading > p:last-child {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.branch-lab-shell {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--white);
+    box-shadow: 0 22px 60px rgba(22, 34, 28, 0.08);
+}
+
+.branch-lab-toolbar {
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 22px;
+    border-bottom: 1px solid #344238;
+    background: #1b2520;
+    color: #d3ddd4;
+    font: 600 11px "DM Sans", sans-serif;
+}
+
+.branch-lab-toolbar > span:first-child {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.branch-lab-toolbar i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #9bc579;
+    box-shadow: 0 0 10px rgba(155, 197, 121, 0.5);
+}
+
+.lab-badge {
+    color: #a7b5a9;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+}
+
+.branch-lab-content {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 26px;
+    padding: 28px;
+}
+
+.branch-visual {
+    min-height: 250px;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 30px;
+    padding: 28px 20px;
+    border-radius: 14px;
+    background:
+        radial-gradient(ellipse at 75% 15%, rgba(111, 147, 79, 0.15), transparent 46%),
+        #1b2520;
+    color: #edf3ec;
+}
+
+.branch-lane {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    align-items: center;
+    gap: 12px;
+}
+
+.branch-label-main,
+.branch-label-feature {
+    color: #b6d59d;
+    font: 700 11px "DM Sans", sans-serif;
+}
+
+.branch-label-feature {
+    color: #9cc9c0;
+}
+
+.branch-track {
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 2vw, 22px);
+    border-bottom: 1px solid rgba(220, 232, 220, 0.15);
+}
+
+.branch-commit {
+    min-width: 42px;
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    color: #b8c5ba;
+    font-size: 9px;
+    text-align: center;
+}
+
+.branch-commit i {
+    width: 12px;
+    height: 12px;
+    border: 3px solid #1b2520;
+    border-radius: 50%;
+    background: #9bc579;
+    box-shadow: 0 0 0 1px #9bc579;
+}
+
+.feature-commit i {
+    background: #8bc8b9;
+    box-shadow: 0 0 0 1px #8bc8b9;
+}
+
+.merge-commit i {
+    background: #e6b76c;
+    box-shadow: 0 0 0 1px #e6b76c;
+}
+
+.branch-legend {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #9eada1;
+    font-size: 10px;
+}
+
+.branch-legend span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #9bc579;
+}
+
+.branch-steps {
+    padding: 4px 0;
+}
+
+.branch-steps-title {
+    margin-bottom: 10px;
+    color: var(--green-dark);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+}
+
+.branch-steps ol {
+    display: grid;
+    gap: 5px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.branch-steps li button {
+    width: 100%;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 8px 10px;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+    transition: 160ms ease;
+}
+
+.branch-steps li button:not(:disabled):hover {
+    border-color: var(--line);
+    background: var(--cream);
+}
+
+.branch-steps li button:disabled {
+    color: var(--muted);
+    cursor: not-allowed;
+    opacity: 0.58;
+}
+
+.branch-steps li button > span:first-child {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--cream);
+    color: var(--green-dark);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.branch-steps li button > span:last-child {
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.branch-steps li button small {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font: 10px "DM Sans", sans-serif;
+}
+
+.branch-lab-actions {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.lab-reset {
+    flex: 0 0 auto;
+    border: 0;
+    padding: 5px 0;
+    background: transparent;
+    color: var(--green-dark);
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.branch-lab-actions p {
+    min-height: 30px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.conflict-panel {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: center;
+    gap: 16px 24px;
+    padding: 24px 28px 28px;
+    border-top: 1px solid #ead3b9;
+    background: #fff8ef;
+}
+
+.conflict-label {
+    color: #a05b3a;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.conflict-copy h3 {
+    margin: 8px 0 5px;
+    font: 800 18px "Manrope", sans-serif;
+}
+
+.conflict-copy p {
+    color: #756c62;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.conflict-markers {
+    overflow-x: auto;
+    margin-top: 12px;
+    border: 1px solid #344238;
+    border-radius: 9px;
+    padding: 12px;
+    background: #1b2520;
+    color: #e4eee3;
+    font: 10px/1.7 "DM Sans", monospace;
+}
+
+.conflict-choices {
+    display: grid;
+    gap: 8px;
+}
+
+.conflict-choice {
+    display: grid;
+    gap: 7px;
+    border: 1px solid #eadfce;
+    border-radius: 9px;
+    padding: 12px;
+    background: white;
+    color: #29352e;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+}
+
+.conflict-choice.selected {
+    border-color: #7e9e63;
+    box-shadow: 0 0 0 2px rgba(111, 147, 79, 0.15);
+}
+
+.conflict-choice > span {
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.conflict-choice code,
+.merge-result > code {
+    overflow-wrap: anywhere;
+    color: #577644;
+    font: 11px "DM Sans", monospace;
+}
+
+.resolve-button {
+    justify-self: start;
+    min-height: 44px;
+    border: 0;
+    cursor: pointer;
+}
+
+.resolve-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.48;
+}
+
+.merge-result {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 28px;
+    border-top: 1px solid #c9dbc0;
+    background: #f0f5eb;
+}
+
+.merge-result-icon {
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #dce9d2;
+    color: var(--green-dark);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.merge-result p {
+    color: #3e5037;
+    font-size: 11px;
+}
+
+.merge-result p code {
+    font-family: "DM Sans", monospace;
+}
+
+.branch-lab [hidden] {
+    display: none !important;
+}
+
+body.dark-theme .dashboard-header,
+body.dark-theme .dashboard-stat,
+body.dark-theme .path-card,
+body.dark-theme .branch-lab-shell {
+    background: var(--white);
+}
+
+body.dark-theme .path-card.complete {
+    border-color: #607d4f;
+    background: #202e25;
+}
+
+body.dark-theme .conflict-panel {
+    border-color: #554632;
+    background: #28271f;
+}
+
+body.dark-theme .conflict-copy p {
+    color: #c1b6a4;
+}
+
+body.dark-theme .conflict-choice {
+    border-color: #514d3f;
+    background: #202821;
+    color: var(--ink);
+}
+
+body.dark-theme .merge-result {
+    border-color: #3b5034;
+    background: #202e25;
+}
+
+body.dark-theme .merge-result p {
+    color: #d2e0c8;
+}
+
+@media (max-width: 980px) {
+    .dashboard-header {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .roadmap-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .branch-lab-content {
+        grid-template-columns: 1fr;
+    }
+
+    .branch-visual {
+        min-height: 220px;
+    }
+}
+
+@media (max-width: 680px) {
+    .progress-dashboard,
+    .branch-lab {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    .dashboard-header {
+        padding: 24px 20px;
+    }
+
+    .dashboard-stats,
+    .roadmap-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .path-card {
+        min-height: 0;
+    }
+
+    .branch-lab-content {
+        gap: 18px;
+        padding: 18px;
+    }
+
+    .branch-lab-toolbar {
+        padding: 0 15px;
+    }
+
+    .lab-badge {
+        font-size: 8px;
+    }
+
+    .branch-visual {
+        min-height: 205px;
+        gap: 20px;
+        padding: 20px 12px;
+    }
+
+    .branch-lane {
+        grid-template-columns: 55px 1fr;
+        gap: 6px;
+    }
+
+    .branch-track {
+        gap: 8px;
+    }
+
+    .branch-commit {
+        min-width: 36px;
+        font-size: 8px;
+    }
+
+    .conflict-panel {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .merge-result {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 16px 20px;
+    }
+}

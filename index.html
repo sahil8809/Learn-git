@@ -37,6 +37,7 @@
             <a href="#basics">Basics</a>
             <a href="#workflow">Workflow</a>
             <a href="#simulator">Practice</a>
+            <a href="#branch-lab">Branch lab</a>
             <a href="#commands">Commands</a>
             <a href="#quiz">Quiz</a>
             <a href="#game">Game</a>
@@ -283,9 +284,85 @@
             </div>
         </section>
 
+        <section class="branch-lab" id="branch-lab" aria-labelledby="branch-lab-title">
+            <div class="branch-lab-heading">
+                <p class="section-kicker">06 / SAFE PRACTICE LAB</p>
+                <h2 id="branch-lab-title">Create a branch. Fix a conflict.</h2>
+                <p>Try a realistic merge conflict in a sandbox. Nothing here changes your actual files.</p>
+            </div>
+            <div class="branch-lab-shell">
+                <div class="branch-lab-toolbar">
+                    <span><i></i> gitseekho / greeting.txt</span>
+                    <span class="lab-badge">SIMULATED REPOSITORY</span>
+                </div>
+                <div class="branch-lab-content">
+                    <div class="branch-visual" role="img" aria-label="Simulated branch history">
+                        <div class="branch-lane">
+                            <strong class="branch-label-main">main</strong>
+                            <div class="branch-track">
+                                <span class="branch-commit base-commit"><i></i><small>base</small></span>
+                                <span class="branch-commit main-commit" id="main-commit" hidden><i></i><small>main edit</small></span>
+                                <span class="branch-commit merge-commit" id="merge-commit" hidden><i></i><small>merge</small></span>
+                            </div>
+                        </div>
+                        <div class="branch-lane feature-lane" id="feature-lane" hidden>
+                            <strong class="branch-label-feature">feature</strong>
+                            <div class="branch-track">
+                                <span class="branch-commit base-commit"><i></i><small>base</small></span>
+                                <span class="branch-commit feature-commit" id="feature-commit" hidden><i></i><small>feature edit</small></span>
+                            </div>
+                        </div>
+                        <p class="branch-legend"><span></span> Each dot represents a commit</p>
+                    </div>
+                    <div class="branch-steps">
+                        <p class="branch-steps-title">YOUR MISSION</p>
+                        <ol>
+                            <li><button id="create-branch" type="button"><span>01</span><span>Create a feature branch<small>git switch -c feature</small></span></button></li>
+                            <li><button id="edit-main" type="button" disabled><span>02</span><span>Change the line on main<small>commit on main</small></span></button></li>
+                            <li><button id="edit-feature" type="button" disabled><span>03</span><span>Change the same line on feature<small>commit on feature</small></span></button></li>
+                            <li><button id="merge-feature" type="button" disabled><span>04</span><span>Merge feature into main<small>git merge feature</small></span></button></li>
+                        </ol>
+                        <div class="branch-lab-actions">
+                            <button id="reset-branch-lab" class="lab-reset" type="button">Reset lab</button>
+                            <p id="branch-lab-status" role="status" aria-live="polite">Start by creating a feature branch from main.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="conflict-panel" id="conflict-panel" hidden>
+                    <div class="conflict-copy">
+                        <span class="conflict-label">CONFLICT · greeting.txt</span>
+                        <h3>Both branches changed the same line.</h3>
+                        <p>Resolve the markers by keeping one version or combining both changes.</p>
+                        <pre class="conflict-markers"><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+message = "Hello from main"
+&#61;&#61;&#61;&#61;&#61;&#61;&#61;
+message = "Hello from feature"
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature</code></pre>
+                    </div>
+                    <div class="conflict-choices">
+                        <button class="conflict-choice" type="button" data-resolution="main" aria-pressed="false">
+                            <span>Keep main's version</span><code>message = "Hello from main"</code>
+                        </button>
+                        <button class="conflict-choice" type="button" data-resolution="feature" aria-pressed="false">
+                            <span>Keep feature's version</span><code>message = "Hello from feature"</code>
+                        </button>
+                        <button class="conflict-choice" type="button" data-resolution="both" aria-pressed="false">
+                            <span>Combine both changes</span><code>message = "Hello from main and feature"</code>
+                        </button>
+                    </div>
+                    <button id="resolve-conflict" class="primary-button resolve-button" type="button" disabled>Resolve &amp; finish merge <span aria-hidden="true">&rarr;</span></button>
+                </div>
+                <div class="merge-result" id="merge-result" hidden>
+                    <span class="merge-result-icon" aria-hidden="true">&#10003;</span>
+                    <p><strong>Conflict resolved.</strong> Your merge commit is now on <code>main</code>.</p>
+                    <code id="resolved-line"></code>
+                </div>
+            </div>
+        </section>
+
         <section class="commands" id="commands">
             <div class="section-heading">
-                <p class="section-kicker">06 / QUICK REFERENCE</p>
+                <p class="section-kicker">07 / QUICK REFERENCE</p>
                 <h2>Commands jo roz kaam aayenge</h2>
                 <label class="command-search"><span>&#8981;</span><input id="command-search" type="search" placeholder="Search commands: merge, stash, branch..."></label>
             </div>
@@ -335,7 +412,7 @@
 
         <section class="quiz-section" id="quiz">
             <div class="section-heading">
-                <p class="section-kicker">07 / QUICK CHECK</p>
+                <p class="section-kicker">08 / QUICK CHECK</p>
                 <h2>Apna Git &amp; GitHub IQ test karein</h2>
             </div>
             <div class="quiz-card">
@@ -358,7 +435,7 @@
 
         <section class="game-section" id="game">
             <div class="section-heading">
-                <p class="section-kicker">08 / MINI ARCADE</p>
+                <p class="section-kicker">09 / MINI ARCADE</p>
                 <h2>Commit Pop</h2>
                 <p>Pop green commits, dodge bugs, aur build a crazy combo.</p>
             </div>
@@ -382,7 +459,7 @@
 
         <section class="faq" id="faq">
             <div class="section-heading">
-                <p class="section-kicker">09 / FAQ</p>
+                <p class="section-kicker">10 / FAQ</p>
                 <h2>Common Git questions</h2>
             </div>
             <div class="faq-list">
@@ -457,7 +534,7 @@
         });
 
         const revealItems = document.querySelectorAll(
-            ".section-heading, .concept-card, .workflow-copy, .workflow-board, .command-row, .final-cta"
+            ".section-heading, .concept-card, .workflow-copy, .workflow-board, .command-row, .final-cta, .progress-dashboard, .branch-lab-heading, .path-card"
         );
         revealItems.forEach((item) => item.classList.add("reveal"));
 
@@ -931,6 +1008,105 @@
             });
         });
         updateDashboard();
+
+        const createBranch = document.getElementById("create-branch");
+        const editMain = document.getElementById("edit-main");
+        const editFeature = document.getElementById("edit-feature");
+        const mergeFeature = document.getElementById("merge-feature");
+        const featureLane = document.getElementById("feature-lane");
+        const mainCommit = document.getElementById("main-commit");
+        const featureCommit = document.getElementById("feature-commit");
+        const mergeCommit = document.getElementById("merge-commit");
+        const conflictPanel = document.getElementById("conflict-panel");
+        const mergeResult = document.getElementById("merge-result");
+        const branchLabStatus = document.getElementById("branch-lab-status");
+        const resolveConflict = document.getElementById("resolve-conflict");
+        const conflictChoices = [...document.querySelectorAll(".conflict-choice")];
+        let selectedResolution = null;
+
+        createBranch.addEventListener("click", () => {
+            featureLane.hidden = false;
+            createBranch.disabled = true;
+            editMain.disabled = false;
+            branchLabStatus.textContent = "Feature now starts from the same base commit. Make a change on main.";
+        });
+        editMain.addEventListener("click", () => {
+            mainCommit.hidden = false;
+            editMain.disabled = true;
+            editFeature.disabled = false;
+            branchLabStatus.textContent = "Main has its own commit. Make a different change to the same line on feature.";
+        });
+        editFeature.addEventListener("click", () => {
+            featureCommit.hidden = false;
+            editFeature.disabled = true;
+            mergeFeature.disabled = false;
+            branchLabStatus.textContent = "Both branches now changed greeting.txt. Merge feature into main.";
+        });
+        mergeFeature.addEventListener("click", () => {
+            mergeFeature.disabled = true;
+            conflictPanel.hidden = false;
+            branchLabStatus.textContent = "Git found overlapping edits. Choose which version of the line to keep.";
+        });
+        conflictChoices.forEach((choice) => {
+            choice.addEventListener("click", () => {
+                selectedResolution = choice.dataset.resolution;
+                conflictChoices.forEach((item) => {
+                    const selected = item === choice;
+                    item.classList.toggle("selected", selected);
+                    item.setAttribute("aria-pressed", String(selected));
+                });
+                resolveConflict.disabled = false;
+            });
+        });
+        resolveConflict.addEventListener("click", () => {
+            if (!selectedResolution) return;
+            branchLabCompleted = true;
+            writeStoredValue("gitseekho-branch-resolution", selectedResolution);
+            document.getElementById("resolved-line").textContent = resolvedLines[selectedResolution];
+            mergeCommit.hidden = false;
+            conflictPanel.hidden = true;
+            mergeResult.hidden = false;
+            branchLabStatus.textContent = "Nice work. The conflict is resolved and the merge commit is on main.";
+            updateDashboard();
+            showToast("Branch lab complete");
+        });
+        document.getElementById("reset-branch-lab").addEventListener("click", () => {
+            branchLabCompleted = false;
+            selectedResolution = null;
+            writeStoredValue("gitseekho-branch-resolution", "");
+            featureLane.hidden = true;
+            mainCommit.hidden = true;
+            featureCommit.hidden = true;
+            mergeCommit.hidden = true;
+            conflictPanel.hidden = true;
+            mergeResult.hidden = true;
+            createBranch.disabled = false;
+            editMain.disabled = true;
+            editFeature.disabled = true;
+            mergeFeature.disabled = true;
+            resolveConflict.disabled = true;
+            conflictChoices.forEach((choice) => {
+                choice.classList.remove("selected");
+                choice.setAttribute("aria-pressed", "false");
+            });
+            branchLabStatus.textContent = "Start by creating a feature branch from main.";
+            updateDashboard();
+        });
+
+        if (branchLabCompleted) {
+            featureLane.hidden = false;
+            mainCommit.hidden = false;
+            featureCommit.hidden = false;
+            mergeCommit.hidden = false;
+            createBranch.disabled = true;
+            editMain.disabled = true;
+            editFeature.disabled = true;
+            mergeFeature.disabled = true;
+            conflictPanel.hidden = true;
+            mergeResult.hidden = false;
+            document.getElementById("resolved-line").textContent = resolvedLines[savedResolution];
+            branchLabStatus.textContent = "You completed this lab before. Reset it to practice again.";
+        }
 
         const commandSearch = document.getElementById("command-search");
         commandSearch.addEventListener("input", () => {
