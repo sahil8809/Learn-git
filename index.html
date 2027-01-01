@@ -251,25 +251,34 @@
 
         <section class="roadmap" id="roadmap">
             <div class="section-heading">
-                <p class="section-kicker">05 / LEARNING ROADMAP</p>
-                <h2>Beginner se confident developer</h2>
+                <p class="section-kicker">05 / PICK YOUR PATH</p>
+                <h2>Learn Git at your pace.</h2>
+                <p>Choose a level, build a habit, and mark each path complete when you feel ready.</p>
             </div>
             <div class="roadmap-grid">
-                <article class="roadmap-card complete" data-roadmap="basics">
-                    <span>01</span><strong>Foundation</strong><p>Repositories, commits, status aur logs</p>
-                    <button type="button">Mark complete &#10003;</button>
+                <article class="roadmap-card path-card" data-roadmap="starter">
+                    <div class="path-card-top"><span class="path-level">LEVEL 01 · BEGINNER</span><span class="path-time">~30 MIN</span></div>
+                    <h3>Git Foundations</h3>
+                    <p>Start from zero and get comfortable saving your work.</p>
+                    <ul class="path-topics"><li>Repositories &amp; working trees</li><li>Stage, commit &amp; inspect history</li><li>Undo everyday mistakes safely</li></ul>
+                    <a class="path-link" href="#basics">Start learning <span aria-hidden="true">&rarr;</span></a>
+                    <button class="path-complete" type="button" aria-pressed="false">Mark path complete <span aria-hidden="true">&#10003;</span></button>
                 </article>
-                <article class="roadmap-card" data-roadmap="branches">
-                    <span>02</span><strong>Branching</strong><p>Branches, switching, merging aur conflicts</p>
-                    <button type="button">Mark complete &#10003;</button>
+                <article class="roadmap-card path-card" data-roadmap="collaborator">
+                    <div class="path-card-top"><span class="path-level">LEVEL 02 · COLLABORATE</span><span class="path-time">~45 MIN</span></div>
+                    <h3>Branches &amp; teamwork</h3>
+                    <p>Build features safely and work with a shared repository.</p>
+                    <ul class="path-topics"><li>Create and merge branches</li><li>Resolve merge conflicts</li><li>Push, pull &amp; review changes</li></ul>
+                    <a class="path-link" href="#branch-lab">Open branch lab <span aria-hidden="true">&rarr;</span></a>
+                    <button class="path-complete" type="button" aria-pressed="false">Mark path complete <span aria-hidden="true">&#10003;</span></button>
                 </article>
-                <article class="roadmap-card" data-roadmap="team">
-                    <span>03</span><strong>Team Workflow</strong><p>Pull requests, remote aur GitHub</p>
-                    <button type="button">Mark complete &#10003;</button>
-                </article>
-                <article class="roadmap-card" data-roadmap="advanced">
-                    <span>04</span><strong>Advanced</strong><p>Rebase, stash, cherry-pick aur recovery</p>
-                    <button type="button">Mark complete &#10003;</button>
+                <article class="roadmap-card path-card" data-roadmap="advanced">
+                    <div class="path-card-top"><span class="path-level">LEVEL 03 · ADVANCED</span><span class="path-time">~60 MIN</span></div>
+                    <h3>Power-user toolkit</h3>
+                    <p>Refine your workflow and recover confidently.</p>
+                    <ul class="path-topics"><li>Rebase &amp; cherry-pick</li><li>Stash work in progress</li><li>Reflog &amp; recovery strategies</li></ul>
+                    <a class="path-link" href="#commands">Explore commands <span aria-hidden="true">&rarr;</span></a>
+                    <button class="path-complete" type="button" aria-pressed="false">Mark path complete <span aria-hidden="true">&#10003;</span></button>
                 </article>
             </div>
         </section>
@@ -890,15 +899,38 @@
             });
         });
 
-        document.querySelectorAll(".roadmap-card").forEach((card) => {
+        document.querySelectorAll(".path-card").forEach((card) => {
             const key = `roadmap-${card.dataset.roadmap}`;
-            if (localStorage.getItem(key) === "done") card.classList.add("complete");
-            card.querySelector("button").addEventListener("click", () => {
-                card.classList.toggle("complete");
-                localStorage.setItem(key, card.classList.contains("complete") ? "done" : "pending");
-                showToast(card.classList.contains("complete") ? "Roadmap step complete" : "Marked incomplete");
+            const completeButton = card.querySelector(".path-complete");
+            const legacyComplete = (
+                card.dataset.roadmap === "starter" &&
+                readStoredValue("roadmap-basics") === "done"
+            ) || (
+                card.dataset.roadmap === "collaborator" &&
+                readStoredValue("roadmap-branches") === "done" &&
+                readStoredValue("roadmap-team") === "done"
+            );
+            if (readStoredValue(key) === "done" || legacyComplete) {
+                card.classList.add("complete");
+                completedPaths.add(card.dataset.roadmap);
+                if (legacyComplete) writeStoredValue(key, "done");
+            }
+            completeButton.textContent = card.classList.contains("complete")
+                ? "Path complete"
+                : "Mark path complete";
+            completeButton.setAttribute("aria-pressed", String(card.classList.contains("complete")));
+            completeButton.addEventListener("click", () => {
+                const complete = card.classList.toggle("complete");
+                if (complete) completedPaths.add(card.dataset.roadmap);
+                else completedPaths.delete(card.dataset.roadmap);
+                writeStoredValue(key, complete ? "done" : "pending");
+                completeButton.textContent = complete ? "Path complete" : "Mark path complete";
+                completeButton.setAttribute("aria-pressed", String(complete));
+                updateDashboard();
+                showToast(complete ? "Learning path complete" : "Path marked incomplete");
             });
         });
+        updateDashboard();
 
         const commandSearch = document.getElementById("command-search");
         commandSearch.addEventListener("input", () => {
